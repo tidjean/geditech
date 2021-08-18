@@ -1,0 +1,75 @@
+@charset "utf-8 ";
+@import url(../assets/reset.css);
+/*@import url(http://fonts.googleapis.com/css?family=Cutive);*/
+/* html */
+html {background:white; height:100%;}
+/* body */
+body {background:transparent; font-size:13px; word-spacing:normal; font-family:Arial, Helvetica, Sans-Serif; color:#1D86C2; height:100%!important;}
+html>body{min-height:100%; height:auto;}
+/* main */
+body div#main {width:1280px!important; min-height:300px; height:auto; text-align:left; vertical-align:top; margin:0px auto;}
+
+body div#main h1 {background-color: gray; color: white;padding: 7px;font-size: large;text-align: center;}
+
+body div#main a {color: gray;font-weight: bold;float: right;clear: both;display: block;margin: 3px 0;}
+
+/* table */
+body div#main table {border:1px solid #E1E1E1;margin: 10px auto 0;width:100%!important;}
+body div#main table caption {background-color: #E1E1E1;text-align: left;padding: 3px 7px;color:black;border-bottom: 1px solid white;}
+body div#main table caption span {float:right;font-size: 17px;vertical-align: middle;}
+body div#main table caption ins {border-bottom: 1px dashed white;font-style: italic;padding: 0 4px;}
+body div#main table caption em {padding: 0 4px;}
+
+body div#main table thead {background-color: #EFEFEF;font-size: 11px;}
+body div#main table thead tr {}
+body div#main table thead tr th {padding: 2px 5px;vertical-align: middle;font-weight:bold;text-align:center;text-transform: uppercase;}
+
+body div#main table tbody {}
+body div#main table tbody tr {border-bottom: 1px solid #f1f1f1;}
+body div#main table tbody tr td {vertical-align: top;font-size: 11px; color: #272727;border-right: 1px solid #f1f1f1;line-height: normal;padding: 1px 3px;}
+body div#main table tbody tr td br {line-height: 1px;}
+body div#main table tbody tr td a {float: left;margin: 0 auto;text-decoration: none;font-weight: normal;}
+body div#main table tbody tr td a:hover {color: red;font-weight: bold;}
+body div#main table tbody tr td p {display: block; clear: none;overflow:auto;width: auto!important;height: auto;line-height: normal;}
+body div#main table tbody tr td p span {display: block;width:100%!important;white-space: nowrap; float:left;clear: both;line-height: normal;}
+body div#main table tbody tr td p span em {font-weight: bold;}
+body div#main table tbody tr td p span strong {display: block; float:right;clear: both;line-height: normal; height: auto; width:auto!important;font-weight: bold;margin-top: -14px;}
+body div#main table tbody tr td ul {float: left;clear: both;margin: 5px auto;}
+body div#main table tbody tr td ul li {display:block;float:left;vertical-align: baseline;margin: 1px 3px; min-width: 10px; width: auto!important;font-weight: bold;}
+body div#main table tbody tr td ul li abbr {border-bottom:1px dotted black;cursor:help;color: #272727;font-weight: normal;}
+body div#main table tbody tr td strong ins {float: right;}
+
+/*
+body div#main table tbody tr:hover {background-color: #E1E1E1;}
+body div#main table tbody tr td a {float: right; clear: right;width: auto!important; text-decoration: none;color: red;}
+body div#main table tbody tr td strong {color: #1D86C2;font-weight: bold; margin: 0 3px;}
+
+body div#main table tfoot {background-color: #f1f1f1;}
+body div#main table tfoot tr {}
+body div#main table tfoot tr td {border-top: 1px solid #E1E1E1;padding: 3px 2px; vertical-align: middle; text-align: right;}
+body div#main table tfoot tr td a {float: none;clear: none; margin-left: 10px;font-weight: normal;}
+/*
+p#tooltip {
+	position:absolute;
+    top:-100px; left:0;
+    border:2px solid #C0C0C0;
+    background-color: #fff;
+    color:#000;
+    -webkit-border-radius:5px;
+    -moz-border-radius:5px;
+    border-radius:5px;
+    margin-top:10px;
+    padding: 3px 7px;
+    font-size: 11px;
+    font-family: sans-serif;
+    min-width:250px;
+    width:auto;
+    max-width:500px;
+	display:none;
+    overflow:auto;
+    text-align:left;
+    line-height: 14px;
+}
+
+
+/* end */

@@ -1,0 +1,117 @@
+<?php
+
+$heure_ouverture = 10; //sert ?afficher le script ?partir de 9h et non 8h
+$heure_fermeture = 11;//sert ?afficher le script ?partir de 21h
+$temps = time();
+$heure_actuelle = date('H', $temps);
+$jour_actuel = date('w', $temps);
+$planning_des_fermetures = array (0,8);//dans ce tableau on s�lectionne les jours de 0 ?6 (lundi au vendredi)
+
+//  if (($planning_des_fermetures == 7) or ($planning_des_fermetures == 8)){
+//     $heure_ouverture = 1; //sert ?afficher le script ?partir de 9h et non 8h
+//$heure_fermeture = 2;//sert ?afficher le script ?partir de 21h
+//}
+if ((in_array($jour_actuel, $planning_des_fermetures)) //la fonction in_array() est tr�s importante car elle seul peut chercher des entier
+or ($heure_actuelle <= $heure_ouverture)
+or ($heure_actuelle >= $heure_fermeture))
+{
+  // non affich� entre $heure_ouverture et $heure_fermeture
+  $pubbonlead=" <table width='80%' border='0' style='margin-left:60px'>
+  <tr>
+  <td><br><bR><h3>$pren $name1</h3><p style='margin-top:12px'><bR>
+  Votre demande est bien enregistree. <br />Voici des organismes de rachat de credit en relation avec votre recherche :</p>
+
+  <br /> <br /><table width='100%' border='0'>
+  <tr style='border-top:1px solid #333333;border-bottom:1px solid #333333;border-left:1px solid #333333;border-right:1px solid #333333;'>
+  <td width='122' height='60px' bgcolor='#EFEFEF'><a href=\"http:32edi7.lechimha.com/leads/forms/axc64p.php?fke=772926\" target='_blank'><img src='http:www.geditech.com/images/axess-finances.jpg' align='middle' width='160' height='70' border='0' hspace='' alt='Axess Finances'   > </a></td>
+  <td width='272' valign='middle' bgcolor='#EFEFEF'>
+  <span style='margin-left:4px;'>
+  <p>Axess Finances  / Courtier  rachat de credits </p>
+  </span></td>
+  <td width='153' bgcolor='#EFEFEF'><a href=\"http:32edi7.lechimha.com/leads/forms/axc64p.php?fke=772926\" target='_blank'>
+  Simulation en ligne &gt;&gt;&gt;</a> </td>
+  </tr>
+  <tr style='border-top:1px solid #333333;border-bottom:1px solid #333333;border-left:1px solid #333333;border-right:1px solid #333333;'>
+  <td width='122' height='60px' bgcolor='#EFEFEF'><a href='http://ad.zanox.com/ppc/?30134554C1035599612T' target='_blank'><img src='http://www.geditech.com/images/logo_credigo.jpg' align='middle' width='120' height='60' border='0' hspace='' alt='Credigo'   > </a></td>
+  <td width='272' valign='middle' bgcolor='#EFEFEF'>
+  <span style='margin-left:4px;'><p>CreditGO / Courtier en rachat de credit </p></span></td>
+  <td width='153' bgcolor='#EFEFEF'><a href='http://ad.zanox.com/ppc/?30134554C1035599612T' target='_blank'>
+  Simulation en ligne &gt;&gt;&gt;</a> </td>
+
+
+  </tr>
+
+  </table>
+
+  <p>&nbsp;</p>
+
+
+  ";
+} else {
+
+  $pubbonlead="  <table width='80%' border='0' style='margin-left:60px'>
+  <tr>
+  <td><br><bR><h3>$pren $name1</h3><p style='margin-top:12px'><bR>
+  Votre demande est bien enregistree. <br />Voici des organismes de rachat de credit en relation avec votre recherche :</p>
+
+  <br /> <br /><table width='100%' border='0'>
+
+  <tr style='border-top:1px solid #333333;border-bottom:1px solid #333333;border-left:1px solid #333333;border-right:1px solid #333333;'>
+  <td width='122' height='60px' bgcolor='#EFEFEF'><a href='http://ad.zanox.com/ppc/?30134554C1035599612T' target='_blank'><img src='http://www.geditech.com/images/logo_credigo.jpg' align='middle' width='120' height='60' border='0' hspace='' alt='Credigo'   > </a></td>
+  <td width='272' valign='middle' bgcolor='#EFEFEF'>
+  <span style='margin-left:4px;'><p>CreditGO / Courtier en rachat de credit </p></span></td>
+  <td width='153' bgcolor='#EFEFEF'><a href='http://ad.zanox.com/ppc/?30134554C1035599612T' target='_blank'>
+  Simulation en ligne &gt;&gt;&gt;</a> </td>
+  </tr>
+
+
+  <tr style='border-top:1px solid #333333;border-bottom:1px solid #333333;border-left:1px solid #333333;border-right:1px solid #333333;'>
+  <td width='122' height='60px' bgcolor='#EFEFEF'><a href=\"http:32edi7.lechimha.com/leads/forms/axc64p.php?fke=772926\" target='_blank'><img src='http:www.geditech.com/images/axess-finances.jpg' align='middle' width='160' height='70' border='0' hspace='' alt='Axess Finances'   > </a></td>
+  <td width='272' valign='middle' bgcolor='#EFEFEF'>
+  <span style='margin-left:4px;'>
+  <p>Axess Finances  / Courtier  rachat de credits </p>
+  </span></td>
+  <td width='153' bgcolor='#EFEFEF'><a href=\"http:32edi7.lechimha.com/leads/forms/axc64p.php?fke=772926\" target='_blank'>
+  Simulation en ligne &gt;&gt;&gt;</a> </td>
+  </tr>
+  </table>
+
+  <p>&nbsp;</p>";
+
+
+}
+
+
+
+
+
+
+
+
+//$pubfonctionnaire=$pub;
+
+
+$pubgoogle=" Autres sites proposant du rachat de credit:<br /><br> </td>
+</tr>
+</table>
+
+<table width=\"530\" height=\"67\" align=\"left\" cellpadding=\"0\" cellspacing=\"0\" style=\"\">
+<tr>
+<td height=\"65\" align=\"left\" valign=\"top\"><div align=\"center\">
+<table width=\"100%\" border=\"0\" cellspacing=\"0\" cellpadding=\"0\">
+<tr>
+<td width=\"98%\" background=\"filetBg_assoRachatCredit_vert.gif\"><script type=\"text/javascript\"><!--
+google_ad_client = \"pub-9379055554418761\";
+/* 336x280, date de création 19/08/08 */
+google_ad_slot = \"0230219763\";
+google_ad_width = 336;
+google_ad_height = 280;
+//-->
+</script>
+<script type=\"text/javascript\" src=\"http://pagead2.googlesyndication.com/pagead/show_ads.js\"></script><br />
+<br />
+</td>
+</tr>
+</table>";
+
+?>

@@ -1,0 +1,25 @@
+/*!
+ * jQuery UI CSS Framework 1.10.4
+ * http://jqueryui.com
+ *
+ * Copyright 2014 jQuery Foundation and other contributors
+ * Released under the MIT license.
+ * http://jquery.org/license
+ *
+ * http://api.jqueryui.com/category/theming/
+ */
+@import url("jqueryblue .ui.core.css");
+
+@import url("jqueryblue .ui.accordion.css");
+@import url("jqueryblue .ui.autocomplete.css");
+@import url("jqueryblue .ui.button.css");
+@import url("jqueryblue .ui.datepicker.css");
+@import url("jqueryblue .ui.dialog.css");
+@import url("jqueryblue .ui.menu.css");
+@import url("jqueryblue .ui.progressbar.css");
+@import url("jqueryblue .ui.resizable.css");
+@import url("jqueryblue .ui.selectable.css");
+@import url("jqueryblue .ui.slider.css");
+@import url("jqueryblue .ui.spinner.css");
+@import url("jqueryblue .ui.tabs.css");
+@import url("jqueryblue .ui.tooltip.css");

@@ -1,0 +1,13 @@
+equiv sql ( `total_solde_pret_conso_racheter` NOT IN ('', '0', 0) OR `montant_autres_dettes` NOT IN ('', '0', 0) )
+equiv sql `moyen_connu` != 'oui'
+equiv sql (`autres` != 'oui' OR `autres` != 'Oui')
+equiv sql (`Revenus_nets_imposables` + `Revenus_nets_imposables2`) >= '1300'
+equiv sql (`total_solde_pret_immo_rachete` + `total_solde_pret_conso_racheter`) >= '20000'
+equiv sql SUBSTRING(`code_postal`, 1, 2) NOT IN ('99', '97')
+equiv sql ( (`total_mensuel_pret` > 2 OR `total_mensuel_pret` > '2') and (`total_solde_pret_conso_racheter` > 2 OR `total_solde_pret_conso_racheter` > '2') )
+
+#logement
+if (!in_array(ucfirst($row[`Logement`]), array('Locataire', 'Proprietaire'))) 
+
+# capital restant dû
+if ((int)$row[`total_solde_pret_conso_racheter`] < 15000) 

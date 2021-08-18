@@ -1,0 +1,12 @@
+2015-04-02 15:31:04	Érreur sql :<br>SELECT  `valu` 
+	FROM `sc_settings` 
+	WHERE `key` = 'leads_sales_limit'<br>SQLSTATE[42S22]: Column not found: 1054 Unknown column 'valu' in 'field list'
+2015-04-02 15:36:12	Érreur sql :<br>SELECT `valu` 
+ FROM `sc_settings` 
+ WHERE `key` = 'leads_sales_limit'<br>SQLSTATE[42S22]: Column not found: 1054 Unknown column 'valu' in 'field list'
+2015-04-02 15:41:19	Érreur sql : SELECT `valu`  FROM `sc_settings`  WHERE `key` = 'leads_sales_limit' SQLSTATE[42S22]: Column not found: 1054 Unknown column 'valu' in 'field list'
+[02-Apr-2015 15:49:36 Europe/Paris] 2015-04-02 15:49:36	Érreur sql : SELECT `valu`  FROM `sc_settings`  WHERE `key` = 'leads_sales_limit' SQLSTATE[42S22]: Column not found: 1054 Unknown column 'valu' in 'field list'
+
+[02-Apr-2015 15:49:36 Europe/Paris] PHP Fatal error:  Call to a member function fetch() on a non-object in /home/geditech/www/new_distribution/distribution.php on line 55
+[02-Apr-2015 15:53:31 Europe/Paris] [2015-04-02 15:53:31] Érreur sql : SELECT `valu`  FROM `sc_settings`  WHERE `key` = 'leads_sales_limit' SQLSTATE[42S22]: Column not found: 1054 Unknown column 'valu' in 'field list'
+[02-Apr-2015 15:53:31 Europe/Paris] PHP Fatal error:  Call to a member function fetch() on a non-object in /home/geditech/www/new_distribution/distribution.php on line 55

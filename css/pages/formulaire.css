@@ -1,0 +1,200 @@
+/* changer texte colore */
+
+.color {
+  color: #1565C0;
+}
+
+
+
+@font-face {
+  font-family: 'Roboto';
+  src: url('fonts/Roboto-Light.ttf');
+}
+
+
+
+@media all and (max-width: 766px) {
+  .bar {
+    margin-left: 15px;
+  }
+}
+
+@media all and (min-width: 1200px) {
+  .bar {
+    margin-left: 15px;
+  }
+}
+
+
+
+#complet {
+  border: 1px solid #8DACCF;
+  -moz-border-radius: 7px;
+  -webkit-border-radius: 7px;
+  border-radius: 7px;
+  margin-top: 32px;
+  margin-bottom: 10px;
+}
+
+#wizard-entete {
+  border-top-right-radius: 7px;
+  border-top-left-radius: 7px;
+  background: -webkit-linear-gradient( #F0F7FF, #f3f8fd);
+  background: -moz-linear-gradient( #F0F7FF, #f3f8fd);
+  background: -ms-linear-gradient( #F0F7FF, #f3f8fd);
+  background: -o-linear-gradient( #F0F7FF, #f3f8fd);
+  background: linear-gradient( #F0F7FF, #f3f8fd);
+}
+
+#formulaires legend {
+  background: -webkit-linear-gradient( #f3f8fd, #f8fbfe);
+  background: -moz-linear-gradient( #f3f8fd, #f8fbfe);
+  background: -ms-linear-gradient( #f3f8fd, #f8fbfe);
+  background: -o-linear-gradient( #f3f8fd, #f8fbfe);
+  background: linear-gradient( #f3f8fd, #f8fbfe);
+  padding-left: 15px;
+}
+
+#formulaires,
+#wizard-entete {
+  font-family: arial, serif;
+}
+
+#wizard-entete p {
+  color: #58A6FF;
+}
+
+#formulaires input:focus {
+  font-size: 16px;
+  /* Adding 16px on focus will prevent page zoom */
+}
+
+#formulaires select:focus {
+  font-size: 16px;
+}
+
+#formulaires p {
+  padding-bottom: 10px;
+  font-weight: bold;
+}
+
+#formulaires {
+  background-color: #fff;
+}
+
+#formulaires button,
+#btnsend {
+  background: #1E88E5;
+  color: #fff;
+}
+
+#ampersand {
+  font-size: 22px;
+}
+
+#wizard-entete h3 {
+  color: #B8D3F3;
+  font-size: 30px;
+  padding-bottom: 5px;
+  margin-bottom: 10px;
+  text-shadow: -1px 0 0 rgba(3, 22, 46, 0.2), 1px 0 0 rgba(3, 22, 46, 0.8), 0 -1px 0 rgba(3, 22, 46, 0.2), 0 1px 0 rgba(3, 22, 46, 0.8);
+}
+
+#wizard-entete h3 .tailleTitre {
+  font-size: 16px;
+  font-weight: bold;
+}
+
+#wizard-entete p {
+  padding-top: 15px;
+  font-size: 15px;
+  font-weight: bold;
+  color: #fff;
+  text-shadow: -1px 0 0 rgba(3, 22, 46, 0.2), 1px 0 0 rgba(3, 22, 46, 0.8),0 -1px 0 rgba(3, 22, 46, 0.2),0 1px 0 rgba(3, 22, 46, 0.8);
+}
+
+#formulaires label {
+  font-weight: bold;
+  font-size: 15px;
+}
+
+#formulaires legend {
+  font-size: 21px;
+  border-bottom: 1px solid #e5e5e5;
+  margin-bottom: 20px;
+  padding-bottom: 5px;
+  text-shadow: 1px 1px 1px rgba(0,0,0,0.2),-1px -2px 0 rgba(255,255,255,1);
+}
+
+legend i {
+  margin-right: 6px;
+  text-shadow: none;
+}
+
+#formulaires input,
+#formulaires select,
+#formulaires option {
+  font-weight: bold;
+}
+
+.alerterreur {
+  margin-bottom: 10px;
+  color: #a94442;
+  font-weight: bold;
+}
+/* input text avec picto */
+
+.input-group span,
+.btn-default {
+  background-color: #f8fbff;
+}
+
+.help-block {
+  margin-bottom: 5;
+  margin-top: 0;
+}
+
+.progress {
+  height: 5px;
+  max-width: 140px;
+  border-radius: 10px;
+  background-color: #d7eaff;
+  box-shadow: none;
+}
+
+.progress-bar {
+  background-color: #58a6ff;
+}
+
+.bouton {
+  text-align: center;
+}
+
+.bar p {
+  max-width: 140px;
+  text-align: center;
+}
+
+.bouton {
+  text-align: right;
+}
+
+.commentaire {
+  margin: auto;
+}
+
+#footer h4 {
+  margin-bottom: 6px;
+  color: #fff;
+  text-shadow: -1px 0 0 rgba(3, 22, 46, 0.2), 1px 0 0 rgba(3, 22, 46, 0.8),0 -1px 0 rgba(3, 22, 46, 0.2),0 1px 0 rgba(3, 22, 46, 0.8);
+}
+
+#footer p {
+  font-style: italic;
+  color: #8DACCF;
+  font-size: 11px;
+}
+
+#footer {
+  margin-top: 20px;
+}

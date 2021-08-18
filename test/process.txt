@@ -1,0 +1,153 @@
+2016-05-10 13:16:13
+ID : 44252892
+User : rachatde
+Host : 10.0.78.80:47812
+db : 
+Command : Query
+Time : 0
+State : 
+Info : SHOW FULL PROCESSLIST 
+_____________________________________________________________________________________________
+Threads_connected|10
+Threads_running|1
+_____________________________________________________________________________________________
+_____________________________________________________________________________________________
+2016-05-10 15:53:53
+ID : 44264698
+User : rachatde
+Host : 10.0.78.80:45044
+db : 
+Command : Query
+Time : 0
+State : 
+Info : SHOW FULL PROCESSLIST 
+_____________________________________________________________________________________________
+Threads_connected|3
+Threads_running|1
+_____________________________________________________________________________________________
+_____________________________________________________________________________________________
+2016-05-10 16:55:23
+ID : 44269722
+User : rachatde
+Host : 10.0.78.80:47355
+db : 
+Command : Query
+Time : 0
+State : 
+Info : SHOW FULL PROCESSLIST 
+_____________________________________________________________________________________________
+Threads_connected|2
+Threads_running|1
+_____________________________________________________________________________________________
+_____________________________________________________________________________________________
+2016-05-10 18:00:27
+ID : 44273596
+User : rachatde
+Host : 10.0.78.80:48639
+db : 
+Command : Query
+Time : 0
+State : 
+Info : SHOW FULL PROCESSLIST 
+_____________________________________________________________________________________________
+Threads_connected|6
+Threads_running|1
+_____________________________________________________________________________________________
+_____________________________________________________________________________________________
+2016-05-10 19:03:02
+ID : 44277833
+User : rachatde
+Host : 10.0.78.80:47222
+db : 
+Command : Query
+Time : 0
+State : 
+Info : SHOW FULL PROCESSLIST 
+_____________________________________________________________________________________________
+Threads_connected|3
+Threads_running|2
+_____________________________________________________________________________________________
+_____________________________________________________________________________________________
+2016-05-10 20:24:33
+ID : 44283290
+User : rachatde
+Host : 10.0.78.80:52814
+db : 
+Command : Query
+Time : 0
+State : 
+Info : SHOW FULL PROCESSLIST 
+_____________________________________________________________________________________________
+Threads_connected|3
+Threads_running|2
+_____________________________________________________________________________________________
+_____________________________________________________________________________________________
+2016-05-10 20:24:36
+ID : 44283290
+User : rachatde
+Host : 10.0.78.80:52814
+db : 
+Command : Sleep
+Time : 3
+State : 
+Info :  
+_____________________________________________________________________________________________
+ID : 44283292
+User : rachatde
+Host : 10.0.78.80:52816
+db : rachatde
+Command : Sleep
+Time : 2
+State : 
+Info :  
+_____________________________________________________________________________________________
+ID : 44283300
+User : rachatde
+Host : 10.0.78.80:52820
+db : 
+Command : Query
+Time : 0
+State : 
+Info : SHOW FULL PROCESSLIST 
+_____________________________________________________________________________________________
+Threads_connected|5
+Threads_running|1
+_____________________________________________________________________________________________
+_____________________________________________________________________________________________
+[10-May-2016 20:24:37 Europe/Paris] PHP Warning:  mysql_connect() [<a href='function.mysql-connect'>function.mysql-connect</a>]: User rachatde has already more than 'max_user_connections' active connections in /home/geditech/www/test/proccess.php on line 19
+[10-May-2016 20:24:37 Europe/Paris] PHP Warning:  mysql_query() expects parameter 2 to be resource, boolean given in /home/geditech/www/test/proccess.php on line 21
+[10-May-2016 20:24:37 Europe/Paris] PHP Warning:  mysql_fetch_assoc() expects parameter 1 to be resource, null given in /home/geditech/www/test/proccess.php on line 22
+[10-May-2016 20:24:37 Europe/Paris] PHP Warning:  mysql_query() expects parameter 2 to be resource, boolean given in /home/geditech/www/test/proccess.php on line 26
+[10-May-2016 20:24:37 Europe/Paris] PHP Warning:  mysql_fetch_assoc() expects parameter 1 to be resource, null given in /home/geditech/www/test/proccess.php on line 27
+2016-05-10 20:24:37
+_____________________________________________________________________________________________
+_____________________________________________________________________________________________
+[10-May-2016 20:24:47 Europe/Paris] PHP Warning:  mysql_close() expects parameter 1 to be resource, boolean given in /home/geditech/www/test/proccess.php on line 34
+2016-05-10 20:37:07
+ID : 44284185
+User : rachatde
+Host : 10.0.78.80:57319
+db : 
+Command : Query
+Time : 0
+State : 
+Info : SHOW FULL PROCESSLIST 
+_____________________________________________________________________________________________
+Threads_connected|3
+Threads_running|1
+_____________________________________________________________________________________________
+_____________________________________________________________________________________________
+2016-05-10 22:17:37
+ID : 44296698
+User : rachatde
+Host : 10.0.78.80:43274
+db : 
+Command : Query
+Time : 0
+State : 
+Info : SHOW FULL PROCESSLIST 
+_____________________________________________________________________________________________
+Threads_connected|2
+Threads_running|1
+_____________________________________________________________________________________________
+_____________________________________________________________________________________________

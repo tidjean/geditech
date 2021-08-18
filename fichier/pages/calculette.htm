@@ -1,0 +1,170 @@
+<table cellspacing="0" cellpadding="0" class="subheader" style="margin-left:0;margin-right:-20px">
+  <tr>
+    <th colspan="2"><h1>Calcul des mensualit&eacute;s de cr&eacute;dit immobilier</h1><br/></th>
+  </tr>
+  <tr>
+    <td>
+
+
+      <div class="calculatrice_haut" style="background-image:url('images/calculatrice_haut.jpg');background-repeat:no-repeat;"><font color="white">Calculer mes mensualit&eacute;s</font></div>
+
+
+      <div class="calculatrice_milieu" style="background-image:url('images/calculette_mil.jpg');">
+        <form name='form_mens' id='form_mens'>
+          <label for="nature_projet">Nature du projet</label>
+
+          <select name="nature" tabindex="0" class="case" onchange='calculer_mensualite_credit(1)'>
+            <option value="2" >Maison particuli&egrave;re - ancien</option>
+            <option value="4" >Appartement - ancien</option>
+            <option value="1">Maison particuli&egrave;re - neuf</option>
+            <option value="5">Terrain + Construction</option>
+            <option value="3">Appartement - neuf</option>
+            <option value="6">Terrain seul</option>
+            <option value="7">Construction Seule</option>
+            <option value="8">VEFA - Maison particuli&egrave;re</option>
+            <option value="9">VEFA - Appartement</option>
+            <option value="10">Travaux</option>
+          </select>
+          <br />
+
+          <label for="valeur_pret">Valeur du pr&ecirc;t contract&eacute;</label>
+
+          <input type='text'  title="saisissez la valeur de votre pret" name='bien' size='10' maxlength='10' class='case'   onchange='calculer_mensualite_credit(1)' onblur='number_format(this,0);'/> &euro;
+          <br />
+
+          <label for="valeur_intiale">Apport initial de l'emprunteur</label>
+
+          <input type='text'  title="saisissez la valeur de l'apport initial" name='apport' size='10' maxlength='10' class='case'  onchange='calculer_mensualite_credit(1)' onblur='number_format(this,0);'/> &euro;
+
+          <br />
+
+          <label for="duree_pret">Dur&eacute;e du pr&ecirc;t</label><br />
+
+          <select tabindex="3" name='duree' class='case' onchange='calculer_mensualite_credit(1)'>
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+            <option value="4">4</option>
+            <option value="5">5</option>
+            <option value="6">6</option>
+            <option value="7">7</option>
+            <option value="8">8</option>
+            <option value="9">9</option>
+            <option value="10">10</option>
+            <option value="11">11</option>
+            <option value="12">12</option>
+            <option value="13">13</option>
+            <option value="14">14</option>
+            <option value="15" selected="selected">15</option>
+            <option value="16">16</option>
+            <option value="17">17</option>
+            <option value="18">18</option>
+            <option value="19">19</option>
+            <option value="20">20</option>
+            <option value="21">21</option>
+            <option value="22">22</option>
+            <option value="23">23</option>
+            <option value="24">24</option>
+            <option value="25">25</option>
+            <option value="26">26</option>
+            <option value="27">27</option>
+            <option value="28">28</option>
+            <option value="29">29</option>
+            <option value="30">30</option>
+          </select> ans
+          <br />
+
+
+          <label for="taux_pret">Taux du pr&ecirc;t<font style="font-size: 9px;">
+            <a href="javascript:calculer_mensualite_credit(0)" class="pano_lien">(taux indicatif)</a>
+          </font></label><br />
+
+          <input type='text' tabindex="4" title="saisissez la valeur du taux d'emprunt" name='taux' size='3' maxlength='4' class='case' onchange='calculer_mensualite_credit(1)' onblur='number_format(this,2);'/> %
+          <br />
+
+
+          <label for="assurance_immobiliere">Assurance immobili&egrave;re</label><br />
+
+          <input type="text" tabindex="5" class="case" size="6" name="taux_assurance" onchange='calculer_mensualite_credit(1)' value="12"/>%
+          <select name="type_assurance" class="case" onchange='calculer_mensualite_credit(1)'>
+            <option value="tce" selected="selected"> du capital emprunt&eacute;</option>
+            <option value="tcr"> du capital restant du</option>
+          </select>
+          <br />  <br />
+
+          <!--
+          <a href='#' onclick='f_lwevent("calculer_mensualite_credit","Mensualite_credit_Immo","Bt_calculette","","SEM2CI");calculer_mensualite_credit(1); return false;' class='bt_calculette'>
+          <input type="submit" value="calculer_mensualite_credit" /></a>
+        -->
+      </form>
+
+
+
+      <hr />
+      <center><strong>R&eacute;sultats</strong></center>
+      <br />
+      Montant Emprunt&eacute;
+      <span id='idemprunt'></span>
+      <br />
+
+      Mensualit&eacute;s &agrave; payer
+      <span id='idmens'></span>
+      <br />
+      Co&ucirc;t restant du cr&eacute;dit
+      <span id='idcout'></span>
+      <br />
+      Frais de dossier
+      <span id="iddossier"></span>
+      <br />
+      Frais de notaire
+      <span id="idnotaire"></span>
+      <br />
+      Assurance immobili&egrave;re
+      <span id="idassurance"></span>
+      <br />
+
+
+    </div>
+  </td>
+
+  <td>
+
+    <div id="definitions" style="margin-left:35px;">
+
+      <ins>Cette outil vous permet de calculer vos frais ainsi que le montant de vos remboursements mensuels lors d'un pret immobilier, vous pouvez faire varier les taux et le nombre d'annuitées afin d'evaluer votre credit.<br /><br /><h2>D&eacute;finitions de termes</h2></ins>
+
+      <dl>
+        <dt><strong>Taux indicatif</strong></dt>
+        <dd>Taux moyen du march&eacute; calcul&eacute; en fonction de la dur&eacute;e</dd>
+        <dt><strong>Frais de notaire</strong></dt>
+        <dd>
+          Ils apparaissent lors d'une transaction immobili&egrave;re. Suivant la
+          nature de l'achat (anciennet&eacute; du logement/propri&eacute;t&eacute;) et son prix, leur valeur varie.
+          Il faut consid&eacute;rer ici le prix d'achat net qui se d&eacute;termine selon la formule suivante :<br/>
+          <em><sub>Prix d'achat net = Valeur du pr&ecirc;t contract&eacute; - Apport initial de l'emprunteur</sub></em>
+        </dd>
+        <dt><strong>Frais de dossier</strong></dt>
+        <dd>
+          Il s'agit des co&ucirc;ts &eacute;valu&eacute;s par l'organisme cr&eacute;diteur pour la gestion et l'&eacute;tude de votre dossier d'emprunt.
+          M&ecirc;me si ils varient selon la nature du pr&ecirc;t et de l'organisme cr&eacute;diteur, ils repr&eacute;sentent environ 1% du capital emprunt&eacute; et sont plafonn&eacute;s &agrave; 900euros.
+          La formule &agrave; consid&eacute;rer est donc la suivante :<br />
+          <em><sub>Frais de dossier = Valeur du pr&ecirc;t contract&eacute; *  0.01 (1%)</sub></em>
+        </dd>
+        <!--<dt>Frais de courtiers</dt>-->
+        <dt><strong>Frais d'assurance</strong></dt>
+        <dd>
+          Les frais d'assurance immobili&egrave;re sont li&eacute;s aux risques encourus par le m&eacute;nage relativement &agrave; l'habitation et aux mobiliers.
+          Ils constituent donc une garantie face &agrave; ces facteurs. L'assurance peut &ecirc;tre calcul&eacute; sur le montant de
+          l'emprunt ou bien sur le cr&eacute;dit restant final (apr&egrave;s le remboursement de toutes les mensualit&eacute;s)
+        </dd>
+        <dt><strong>Reste &agrave; vivre</strong></dt>
+        <dd>Il constitue le montant de revenu restant &agrave; la charge de l'emprunteur une fois l'ensemble des charges
+          relatives au remboursement immobilier effectu&eacute;e. Si ce montant est trop faible par
+          (inf&egrave;rieur au RMI major&eacute;e de 50%) alors l'organisme cr&eacute;diteur peut refuser l'octroi du pr&ecirc;t.
+        </dd>
+      </dl>
+      <br /><em>Pour en savoir plus sur les </em><a href="taux-rachat-credit.html">taux de rachat de cr&eacute;dit</a> et <a href="aides-pret-immobilier.html">aides prêt immobilier</a>.
+    </td>
+    <!--<td>{{html_formulaire_mini}}</td>-->
+  </tr>
+</table>

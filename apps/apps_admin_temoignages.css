@@ -1,0 +1,40 @@
+@charset "utf-8 ";
+@import url(../assets/reset.css);
+/*@import url(http://fonts.googleapis.com/css?family=Cutive);*/
+/* html */
+html {background:white; height:100%;}
+/* body */
+body {background:transparent; font-size:13px; line-height:18px; word-spacing:normal; font-family:Arial, Helvetica, Sans-Serif; color:#1D86C2; height:100%;}
+html>body{min-height:100%; height:auto;}
+/* main */
+body div#main {width:1280px!important; min-height:300px; height:auto; text-align:left; vertical-align:top; margin:0px auto;}
+
+body div#main h1 {background-color: gray; color: white;padding: 7px;font-size: large;text-align: center;}
+
+/* table */
+body div#main table {border:1px solid #C9C9C9;margin: 0 auto;width:100%!important;}
+
+body div#main table thead {background-color: #D1D1D1;}
+body div#main table thead tr {}
+body div#main table thead tr th {padding: 1px 5px;border: 1px solid #C9C9C9;vertical-align: middle; color:black;font-weight: normal;}
+body div#main table thead tr th strong {color: red;}
+body div#main table thead tr th span {text-decoration: underline;font-style: italic; color: #1D86C2;}
+
+body div#main table tbody {}
+body div#main table tbody tr {border-bottom: 1px solid #f1f1f1;}
+body div#main table tbody tr:hover {background-color: #f1f1f1;}
+body div#main table tbody tr td {white-space: nowrap;vertical-align: top;color: black; padding: 1px 4px;font-size: 12px;line-height: normal;}
+body div#main table tbody tr td a {float: none; display: inline; width: auto!important; text-decoration: none;color: red;line-height: 16px; margin: 0 5px;}
+body div#main table tbody tr td strong {color: #1D86C2;font-weight: bold; margin: 0 3px;}
+
+body div#main table tfoot {background-color: #f1f1f1;}
+body div#main table tfoot tr {}
+body div#main table tfoot tr td {border-top: 1px solid #C9C9C9;padding: 3px 2px; vertical-align: middle;}
+body div#main table tfoot tr td div {border: 0px solid red;}
+
+body div#main a {color: gray;font-weight: bold;float: right;clear: both;}
+body div#main p {clear: both;float: none;width: 100%;}
+
+
+
+/* end */

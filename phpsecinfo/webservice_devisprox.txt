@@ -1,0 +1,139 @@
+<?php
+$locataire = locataire($ligne['Logement'], $ligne['loyer']);
+$detail_projet = detail_projet($ligne['montant_mensualite_pret_immo']);
+$estimation_patrimoine = $estimation_par = '';
+if ($locataire == 1) { //echo $ligne['bien_immo'];
+	$estimation_patrimoine = estimation_patrimoine($ligne['bien_immo']);
+	$estimation_par = 3; //pas de champ dans la base faisant reference à qui à fait l'estimation.
+}
+$projet_seul = projet_seul($ligne['nom_coemprunteur']);
+$situation_famille = situation_famille($ligne['situation_famille']);
+$nbre_enfant = nbre_enfant($ligne['nombre_enfants']);
+$dob_enf = dob_enf($ligne['nombre_enfants']);
+$nb_credit_conso = rand(2, 4);
+$montant_remboursement_mensuel_conso = montant_remboursement_mensuel_conso($ligne['total_mensuel_pret']);
+$capitaux_restant_dus_conso = capitaux_restant_dus_conso($ligne['total_solde_pret_conso_racheter'], $ligne['montant_autres_dettes'], $ligne['montant_investissement']);
+$nb_credit_immo = nb_credit_immo($ligne['montant_mensualite_pret_immo']); //si montant alors nb_credit_immo=1;
+$montant_remboursements_mensuel_immo = montant_remboursements_mensuel_immo($ligne['montant_mensualite_pret_immo']);
+$capitaux_restant_dus_immo = capitaux_restant_dus_immo($ligne['total_solde_pret_immo_rachete']);
+//$tresorerie="&tresorerie=0";
+$salaire = $ligne['Revenus_nets_imposables'];
+if (($ligne['Revenus_nets_imposables2']) != "")
+	$cj_salaire = $ligne['Revenus_nets_imposables2'];
+else
+	$cj_salaire = "";
+if ($ligne['caf_parent'] != 0 && is_nombre($ligne['caf_parent']))
+	$allocation_famill = $ligne['caf_parent'];
+else
+	$allocation_famill = "";
+if ($ligne['revenus_fonciers'] != 0 && is_nombre($ligne['revenus_fonciers']))
+	$loyers_percu = $ligne['revenus_fonciers'];
+else
+	$loyers_percu = "";
+if (is_nombre($ligne['autres_revenus']) && $ligne['autres_revenus'] != 0)
+	$autres_revenus = $ligne['autres_revenus'];
+else
+	$autres_revenus = "";
+if ($ligne['loyer'] != 0 && is_nombre($ligne['loyer']))
+	$montant_votre_loyer = $ligne['loyer'];
+else
+	$montant_votre_loyer = "";
+if ($ligne['pension_alimentaire_versee'] != 0 && is_nombre($ligne['pension_alimentaire_versee']))
+	$montant_pension_versee = $ligne['pension_alimentaire_versee'];
+else
+	$montant_pension_versee = "";
+$ficp = ($ligne['moyen_connu'] == "oui")?1:2;
+$deja_restructure = ($ligne['motif'] == 'oui'?1:2); // ce champ vaut rac_deja_fait;
+list($year, $month, $day) = explode("-", $ligne['date_naissance_emprunteur']);
+$dob = $year."-".$month."-".$day;
+$nationalite = 1;
+$profession = profession($ligne['profession_emprunteur'], "&profession=");
+$secteur_activite = 18;
+$contrat_de_travail = contrat_travail($ligne['type_contrat_emprunteur'], "&contrat_travail=");
+$anciennete = anciennete($ligne['anciennete_emprunteur'], "&anciennete=");
+if ($ligne['Revenus_nets_imposables2'] != "") {
+	 if ($ligne['nom_coemprunteur'] != "") {
+	  $cj_nom = $ligne['nom_coemprunteur'];
+	   $cj_prenom = $ligne['prenom_coemprunteur'];  }
+	  else {$cj_nom = $ligne['nom_emprunteur'];
+			  $cj_prenom = 'NC';}
+	
+	list($year, $month, $day) = explode("-", $ligne['date_naissance_coemprunteur']);
+	$cj_dob = $year."-".$month."-".$day;
+	$cj_profession = profession($ligne['profession_coemprunteur'], "&cj_profession=");
+	$cj_secteur_activite = 18;
+	$cj_contrat_de_travail = contrat_travail($ligne['type_contrat_coemprunteur'], "&cj_contrat_travail=");
+	$cj_anciennete = anciennete($ligne['anciennete_coemprunteur'], "&cj_anciennete=");
+}
+else {
+	$cj_nom = "";
+	$cj_prenom = "";
+	$cj_dob = "";
+	$cj_profession = "";
+	$cj_secteur_activite = "";
+	$cj_contrat_de_travail = "";
+	$cj_anciennete = "";
+	$cj_salaire = 0;
+}
+$civilite = 1;
+$nom = $ligne['nom_emprunteur'];
+$prenom = $ligne['prenom_emprunteur'];
+$adresse = $ligne['adresse'];
+$pays = pays($ligne['code_postal']);
+$cp = (strlen($ligne['code_postal']) == 5)?$ligne['code_postal']:"";
+$ville = $ligne['ville'];
+$telephone = telephone($ligne['portable'], $ligne['telephone']);
+$tresorerie = $ligne['montant_investissement'];
+$email = $ligne['email'];
+$t = array();
+$t['locataire'] = $locataire;
+$t['detail_projet'] = $detail_projet;
+$t['estimation_patrimoine'] = $estimation_patrimoine;
+$t['estimation_par'] = $estimation_par;
+$t['projet_seul'] = $projet_seul;
+$t['situation_famille'] = $situation_famille;
+$t['nbre_enfant'] = $nbre_enfant;
+for ($i = 1; $i <= $nbre_enfant; $i++) {
+	$t['dob_enf'.$i] = "0000-00-00";
+}
+unset($i);
+$t['nb_credit_conso'] = $nb_credit_conso;
+$t['montant_remboursements_mensuel_conso'] = $montant_remboursement_mensuel_conso;
+$t['capitaux_restant_dus_conso'] = $capitaux_restant_dus_conso;
+$t['nb_credit_immo'] = $nb_credit_immo;
+$t['montant_remboursements_mensuel_immo'] = $montant_remboursements_mensuel_immo;
+$t['capitaux_restant_dus_immo'] = $capitaux_restant_dus_immo;
+$t['tresorerie'] = $tresorerie;
+$t['salaire'] = $salaire;
+$t['cj_salaire'] = $cj_salaire;
+$t['loyers_percu'] = $loyers_percu;
+$t['autres_revenus'] = $autres_revenus;
+$t['montant_votre_loyer'] = $montant_votre_loyer;
+$t['montant_pension_versee'] = $montant_pension_versee;
+$t['FICP'] = $ficp;
+$t['deja_restructure'] = $deja_restructure;
+$t['dob'] = $dob;
+$t['nationalite'] = $nationalite;
+$t['profession'] = $profession;
+$t['secteur_activite'] = $secteur_activite;
+$t['contrat_travail'] = $contrat_de_travail;
+$t['anciennete'] = $anciennete;
+$t['cj_nom'] = $cj_nom;
+$t['cj_prenom'] = $cj_prenom;
+$t['cj_profession'] = $cj_profession;
+$t['cj_secteur_activite'] = $cj_secteur_activite;
+$t['cj_contrat_travail'] = $cj_contrat_de_travail;
+$t['cj_anciennete'] = $cj_anciennete;
+$t['civilite'] = $civilite;
+$t['nom'] = $nom;
+$t['prenom'] = $prenom;
+$t['adresse'] = $adresse;
+$t['pays'] = $pays;
+$t['cp'] = $cp;
+$t['ville'] = $ville;
+$t['tel_mobile'] = $telephone[0];
+$t['tel_domicile'] = $telephone[1];
+$t['email'] = $email;
+$t['mail_partenaire'] = 2;
+$t['type_locataire'] = ($locataire == 2)?1:'';
+?>

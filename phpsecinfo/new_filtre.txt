@@ -1,0 +1,19 @@
+LOWER(`autres`) != 'oui' AND LOWER(`moyen_connu`) != 'oui')
+AND (LEFT(code_postal,2) NOT IN (97,98))
+AND ( LOWER(situation_famille)!='separe')
+AND ( LOWER(logement) REGEXP '(loc|prop|emp)')
+AND ((unix_timestamp(current_date) - unix_timestamp(`date_naissance_emprunteur`))/(3600*24*366) BETWEEN 27 AND 67)
+AND (
+    (LOWER(logement) REGEXP '(loc|emp)'
+    AND `total_solde_pret_conso_racheter` BETWEEN 15000 AND 70000 
+    AND LOWER(`type_contrat_emprunteur`) REGEXP '(foncti|cdi|retra)'
+    AND loyer/(`Revenus_nets_imposables` + `Revenus_nets_imposables2` + `autres_revenus` ) < 0.3
+    )
+    OR(
+    LOWER(logement) REGEXP '(propr)' 
+    AND `total_solde_pret_conso_racheter` > 15000 
+    AND (LOWER(`type_contrat_emprunteur`) REGEXP '(foncti|cdi|retra)'
+        OR profession_emprunteur REGEXP '(entreprise|lib.rale|artisan|commer.ant|assistante)')
+    )
+)
+AND (`Revenus_nets_imposables` + `Revenus_nets_imposables2` + `autres_revenus` >= '1600')

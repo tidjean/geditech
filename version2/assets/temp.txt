@@ -1,0 +1,35 @@
+    $from = "From:webmaster@geditech.com<webmaster@geditech.com>\n";
+    $from .= "MIME-version: 1.0\n";
+    $from .= "Content-type: text/html; charset= iso-8859-1\n";
+    $objet = "Rachat crédit votre étude personnelle gratuite";
+    $contenu = "<html><body>
+<a href='http://www.geditech.com' target='_blank'>geditech.com</a>
+<p>Etude personnelle gratuite : ".$t['emprunteur_nom']."</p>
+
+Votre demande a été prise en compte par un ou plusieurs de nos partenaires courtiers de banques
+<br />
+(Empruntis, Tousnoscredits.com, Rouaix...)
+<br />
+Il(s) rentreront rapidement en contact avec vous pour vous faire une proposition.
+<br />
+Pour toute demande de financements inférieures à 21.500 euros
+<br />
+Il est conseillé de faire une demande à l'organisme ci-dessous: (spécialisé dans ce type de financement.)
+<br />
+<a href='http://clk.tradedoubler.com/click?p=87637&amp;a=1647038&amp;g=17710736'>Credits sofinco</a>
+<br />
+ - Votre demande de rachat de crédit a échoué avec nos partenaires ?
+<br />
+Nous vous conseillons la solution Findéa :
+<a href='http://clk.tradedoubler.com/click?p=75580&amp;a=1647038&amp;g=17461080' target='_blank'>Spécialiste du rachat de crédit en ligne</a>
+<br /><br /><br />
+Cordialement,
+<br />
+Le Webmaster
+<br />
+<a href='http://www.geditech.com'>www.geditech.com</a>
+<br />
+<a href='http://www.123finances.eu/mentions_legales_rc.php'>Courtiers partenaires</a>
+<br />
+</body>
+</html>";

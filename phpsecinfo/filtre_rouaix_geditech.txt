@@ -1,0 +1,13 @@
+equiv sql ( `conso_crd` NOT IN ('', '0', 0) OR `dettes_autres` NOT IN ('', '0', 0) )
+equiv sql `ficp` != 'oui'
+equiv sql (`ib` != 'oui' OR `ib` != 'Oui')
+equiv sql (`e_revenus` + `c_revenus`) >= '1300'
+equiv sql (`immo_crd` + `conso_crd`) >= '20000'
+equiv sql SUBSTRING(`cp`, 1, 2) NOT IN ('99', '97')
+equiv sql ( (`conso_mens` > 2 OR `conso_mens` > '2') and (`conso_crd` > 2 OR `conso_crd` > '2') )
+
+#logement
+if (!in_array(ucfirst($row[`logement`]), array('Locataire', 'Proprietaire'))) 
+
+# capital restant dû
+if ((int)$row[`conso_crd`] < 15000) 

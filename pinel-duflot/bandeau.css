@@ -1,0 +1,19 @@
+#container table td {
+    padding: 5px 10px;
+}
+
+table.bandeau {width: 100%!important;max-width:640px!important;height: 81px!important;margin: 0px!important;margin-bottom: -10px!important; padding: 0px!important;}
+table.bandeau tr td {background: url(images/bandeau-mobile.png) no-repeat;padding: 0;line-height: normal;border: 0px solid red;}
+table.bandeau tr td.l {background-position: left top;width: 96px!important;}
+table.bandeau tr td.c {background-position: center top;width: 138px!important;}
+table.bandeau tr td.r {background-position: right top;width: 25px!important;}
+table.bandeau tr td.e {background-position: -140px top;}
+
+@media only screen and (min-width: 320px) and (max-width: 640px) {
+    table.bandeau {margin-bottom: 0px!important;}
+    table.bandeau tr td {width: auto!important; border: 0px solid red;}
+    table.bandeau tr td.l {width: 106px!important;}
+    table.bandeau tr td.c {width: 148px!important;}
+    table.bandeau tr td.r {width: 45px!important;}
+    table.bandeau tr td.e {display: none;}	
+}

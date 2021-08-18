@@ -1,0 +1,331 @@
+
+<?php
+include_once('http://www.1rachatdecredits.com/pub.inc');
+include_once('../inc/session_affiliation.inc');
+
+//include_once('../pub.inc');
+@session_start();
+(!isset($nabi) or empty($nabi) or !is_numeric((int)$nabi)) and $nabi = 'mobile-123fi';
+//spam
+$oki = ereg("href", $prenom);
+$spamhttp = ereg("http", $prenom);
+
+if (($oki) || ($spamhttp)) {
+    echo "erreur de saisie du formulaire !!! <br /> Veuillez recommencer fleche de votre navigateur !!!";
+    exit();
+}
+
+// SPAM =  détecter si le champ "adresse" = champ "email"
+$oki2 = ereg("href", $codepostal);
+if ($oki2) {
+    echo "erreur de saisie du formulaire !!! <br /> Veuillez recommencer fleche de votre navigateur !!!";
+    exit();
+}
+
+if ($email == $adresse) // c'est sûrement dû à un robot
+    {
+    echo "erreur de saisie du formulaire : adresse incorrecte <br /> Veuillez recommencer (fleche gauche) de votre navigateur !!!";
+    exit();
+}
+
+
+
+
+// duplicate datas on sqlprive
+//$t_duplicate_data = $_POST;
+//file_exists('../inc/duplicate_rac_sqlprive.inc') and require_once ('../inc/duplicate_rac_sqlprive.inc');
+//unset($t_duplicate_data);
+
+
+$dates = date("ymd");
+$jour_naissance_emprunteur = '01'; //+
+$mois_naissance_emprunteur = '01'; //+
+$annee_naissance_emprunteur = $_POST['annee_naissance_emprunteur']; //+
+$date_naissance_emprunteur = $annee_naissance_emprunteur."-".$mois_naissance_emprunteur."-".$jour_naissance_emprunteur; //date_naissance_emprunteur
+$nom_emprunteur = $nom = $_POST['nom']; //nom_emprunteur
+$prenom_emprunteur = $prenom = $_POST['prenom']; //prenom_emprunteur
+$situation_famille = $famille = $_POST['famille']; //situation_famille
+$telephone = $telephone = $_POST['telephone']; //telephone
+$nombre_enfants = $nombre = $_POST['nombre']; //nombre_enfants
+$contact = $_POST['contact']; //
+$email = $email = $_POST['email']; //email
+$cemp = $_POST['cemp']; //
+$prets = $_POST['prets']; //
+$montant_mensualite_pret_immo = $mes_immo = $_POST['mes_immo']; //montant_mensualite_pret_immo
+$total_solde_pret_immo_rachete = $cap_immo = $_POST['cap_immo']; //total_solde_pret_immo_rachete
+$total_mensuel_pret = $mes_conso = $_POST['mes_conso']; //total_mensuel_pret
+$total_solde_pret_conso_racheter = $cap_conso = $_POST['cap_conso']; //total_solde_pret_conso_racheter
+$mon_souh = $_POST['mon_souh']; //
+$banque = $_POST['banque']; //
+$Logement = $iam = $_POST['iam']; //Logement
+$loyer = $montant_loyer = $_POST['montant_loyer']; //loyer
+$adresse = $adresse = $_POST['adresse']; //adresse
+$code_postal = $codepostal = $_POST['codepostal']; //code_postal
+$ville = $ville = $_POST['ville']; //ville
+$type_contrat_emprunteur = $travail = $_POST['travail']; //type_contrat_emprunteur
+$type_contrat_coemprunteur = $travail_co = $_POST['travail_co']; //type_contrat_coemprunteur
+$profession_emprunteur = $_POST["travail"];
+$profession_coemprunteur = $_POST["travail_co"];
+$Revenus_nets_imposables = $salaire = $_POST['salaire']; //Revenus_nets_imposables
+$Revenus_nets_imposables2 = $salaire_co = $_POST['salaire_co']; //Revenus_nets_imposables 2
+$autres_revenus = $_POST['autre'];  //+?autres_revenus
+$reex="oui";
+
+
+// ------------------------- ECRITURE EMAIL ---------------------------------
+
+$cabinet = "123finances";
+$Email = $email;
+$Email2 = "marcrenaudeaux@gmail.com";
+$from = "From:contact@123finances.eu<contact@123finances.eu>\n";
+$from .= "MIME-version: 1.0\n";
+$from .= "Content-type: text/html; charset= iso-8859-1\n";
+$ip = (getenv("HTTP_X_FORWARDED_FOR")?getenv("HTTP_X_FORWARDED_FOR"):getenv("REMOTE_ADDR")); //($ip tiens sur 1 seule ligne)
+$hote = @gethostbyaddr($HTTP_SERVER_VARS['REMOTE_ADDR']);
+
+$statut = "";
+
+
+//------------------------C6nnex56n à la BDD------------//
+$db = mysql_connect("mysql4", "rachatde", "bgHtzes45") or mysql_die("Connexion impossible");
+mysql_select_db("rachatde", $db);
+// utf8
+
+
+$mon_souh = $mon_souh."";
+$age_enfants = "";
+$non_rachete = "";
+$non = "";
+$retard = "";
+$rachat = "";
+$indivision = "";
+$pass = "";
+
+$telephone1 = substr($telephone, 0, 3);
+
+if ($telephone1 == "336") {
+    $telephone = "0".substr($telephone, -9);
+}
+
+$requete2 = "insert into dossier values
+('$ident','$nom',
+'$prenom','$date_naissance_emprunteur',
+'$travail','','$travail','',
+'','',
+'$travail_co','','$travail_co',
+'$adresse','$codepostal','$ville','','$telephone','$email','$famille','$nombre',
+'$age','$Revenus_nets_imposables',
+'$Revenus_nets_imposables2','','','','','','',
+'$autres_revenus','','$iam','$montant_loyer','','','',
+'$cap_immo','','$mes_immo','$cap_conso','','$total_mensuel_pret','','','','','','','',
+'','','$mon_souh','','','','$reex','','$banque','$situation','$dates','$nabi','$statut','$ip','exclusive','$pass','0','','0000-00-00 00:00:00');";
+//,'0','','0000-00-00 00:00:00'
+
+
+if ($banque !='Non') {
+    $partenaire = " <br><FONT COLOR='red'>Vous etes en situation de fichage, les courtiers de banques classiques ne pourront traiter votre demande, vous pouvez faire appel a un organisme qui ne demande pas de justificatifs ci dessous :</font><br />
+                          <br />
+
+ <table width='640' border='0' cellpadding='2' cellspacing='2'>
+		    
+ <tr style='border-bottom:1px solid #333333;border-top:1px solid #333333;border-left:1px solid #333333;border-right:1px solid #333333;'>
+        <td bgcolor='#EFEFEF'><a href='http://ad.zanox.com/ppc/?27345794C1408056123T' target='_blank'><img src='http://ad.zanox.com/ppv/?27345794C1408056123' align='left' border='0' hspace='1' alt='Cetelem'></td>
+    <td valign='middle' bordercolor='0' bgcolor='#EFEFEF'> <br />
+      Credit et rachat de credit avec ou sans tresorerie inferieur a 15 000 euros sans justificatifs</td>
+        <td bgcolor='#EFEFEF'><a href='http://ad.zanox.com/ppc/?27345794C1408056123T' target='_blank'><br /><br />Simulation en ligne &gt;&gt;&gt;</a></td>
+   </tr>
+	 
+	  <tr style='border-top:1px solid #333333;border-bottom:1px solid #333333;border-left:1px solid #333333;border-right:1px solid #333333;'>
+        <td width='139' bgcolor='#EFEFEF'><a href='http://ad.zanox.com/ppc/?18799481C1162786223T' target='_blank'><img src='http://ad.zanox.com/ppv/?24106681C153529191' align='left' width='120' height='60' border='0' hspace='1' alt='Logo Cofidis 130x68'   > </a></td>
+        <td width='322' valign='middle' bgcolor='#EFEFEF'><br />
+        A partir de 3000 euros avec Cofidis <br />
+<img src='http://ad.zanox.com/ppv/?27360292C2023777554' align='bottom' width='1' height='1' border='0' hspace='1'><a href='http://ad.zanox.com/ppc/?27360292C2023777554T' target='_blank'>Regroupez vos crédits à la consommation en un seul et réduisez vos mensualités !</a> Sans justificatifs</td>
+        <td width='159' bgcolor='#EFEFEF'><a href='http://ad.zanox.com/ppc/?27360292C2023777554T' target='_blank'><br />
+        <br />Simulation en ligne &gt;&gt;&gt;</a> </td>
+      </tr> 
+	   <tr style='border-top:1px solid #333333;border-bottom:1px solid #333333;border-left:1px solid #333333;border-right:1px solid #333333;'>
+        <td width='139' bgcolor='#EFEFEF'><a href='http://clk.tradedoubler.com/click?p=233706&amp;a=2384242&amp;g=21744040&amp;url=http://www.franfinance.fr?idt=MM_2957-2' target='_blank'><img src='http://impgb.tradedoubler.com/imp?type(img)g(21744040)a(2384242)' border='0' align='left'></a></td>
+        <td width='322' valign='middle' bgcolor='#EFEFEF'><br />
+        Credit en ligne , pret perso, auto, travaux .. </td>
+        <td width='159' bgcolor='#EFEFEF'><a href='http://clk.tradedoubler.com/click?p=233706&amp;a=2384242&amp;g=21744040&amp;url=http://www.franfinance.fr?idt=MM_2957-2' target='_blank'><br />
+         <br />Simulation en ligne &gt;&gt;&gt;</a> </td>
+      </tr>
+</table>
+";
+}
+elseif (($total_solde_pret_conso_racheter + $mon_souh + $total_solde_pret_immo_rachete) <= 15000) {
+    $partenaire = " <br><FONT COLOR='red'>Votre demande de Rachat est inferieure à 16000 euros, elle ne peut etre acceptée par un courtier de banques classique vous devez faire une demande à l' organisme specialisé ci dessous : </font> <br />
+                          <br />
+ <table width='640' border='0' cellpadding='2' cellspacing='2'>
+		    
+ <tr style='border-bottom:1px solid #333333;border-top:1px solid #333333;border-left:1px solid #333333;border-right:1px solid #333333;'>
+        <td bgcolor='#EFEFEF'><a href='http://ad.zanox.com/ppc/?27345794C1408056123T' target='_blank'><img src='http://ad.zanox.com/ppv/?27345794C1408056123' align='left' border='0' hspace='1' alt='Cetelem'></td>
+    <td valign='middle' bordercolor='0' bgcolor='#EFEFEF'> <br />
+      Credit et rachat de credit avec ou sans tresorerie inferieur a 15 000 euros sans justificatifs</td>
+        <td bgcolor='#EFEFEF'><a href='http://ad.zanox.com/ppc/?27345794C1408056123T' target='_blank'><br /><br />Simulation en ligne &gt;&gt;&gt;</a></td>
+   </tr>
+	 
+	  <tr style='border-top:1px solid #333333;border-bottom:1px solid #333333;border-left:1px solid #333333;border-right:1px solid #333333;'>
+        <td width='139' bgcolor='#EFEFEF'><a href='http://ad.zanox.com/ppc/?18799481C1162786223T' target='_blank'><img src='http://ad.zanox.com/ppv/?24106681C153529191' align='left' width='120' height='60' border='0' hspace='1' alt='Logo Cofidis 130x68'   > </a></td>
+        <td width='322' valign='middle' bgcolor='#EFEFEF'><br />
+        A partir de 3000 euros avec Cofidis <br />
+<img src='http://ad.zanox.com/ppv/?27360292C2023777554' align='bottom' width='1' height='1' border='0' hspace='1'><a href='http://ad.zanox.com/ppc/?27360292C2023777554T' target='_blank'>Regroupez vos crédits à la consommation en un seul et réduisez vos mensualités !</a> Sans justificatifs</td>
+        <td width='159' bgcolor='#EFEFEF'><a href='http://ad.zanox.com/ppc/?27360292C2023777554T' target='_blank'><br />
+        <br />Simulation en ligne &gt;&gt;&gt;</a> </td>
+      </tr> 
+	   <tr style='border-top:1px solid #333333;border-bottom:1px solid #333333;border-left:1px solid #333333;border-right:1px solid #333333;'>
+        <td width='139' bgcolor='#EFEFEF'><a href='http://clk.tradedoubler.com/click?p=233706&amp;a=2384242&amp;g=21744040&amp;url=http://www.franfinance.fr?idt=MM_2957-2' target='_blank'><img src='http://impgb.tradedoubler.com/imp?type(img)g(21744040)a(2384242)' border='0' align='left'></a></td>
+        <td width='322' valign='middle' bgcolor='#EFEFEF'><br />
+        Credit en ligne , pret perso, auto, travaux .. </td>
+        <td width='159' bgcolor='#EFEFEF'><a href='http://clk.tradedoubler.com/click?p=233706&amp;a=2384242&amp;g=21744040&amp;url=http://www.franfinance.fr?idt=MM_2957-2' target='_blank'><br />
+         <br />Simulation en ligne &gt;&gt;&gt;</a> </td>
+      </tr>
+</table>
+";
+}
+elseif ($total_solde_pret_immo_rachete >= 1 and $total_solde_pret_conso_racheter <= 4000) {
+    $partenaire = "Vous avez fait une demande renégociation de credit (1 seul credit immobilier) votre demande ne peut etre traitée par un courtier ordinaire<br />Vous devez faire appel a un courtier spécialisé en renégociation de credit, nous vous conseillons <br /><a href='http://tracker.affility.com/collecte/?action=mailredirect&c=griqwpa10bgsjjooa51cntklji3510'>Meilleurtaux.com spéciliste en renégociation de credit immobilier</a><br /><br />    </p>
+<br /><br />
+";
+}
+elseif ($profession_emprunteur =='Fonctionnaire (contractuel, titulaire)' or $profession_coemprunteur =='Fonctionnaire (contractuel, titulaire)'){ $partenaire =$pubfonctionnaire;}
+else {
+    $partenaire = "Ce service est un comparateur de rachat de credit votre demande à été transmises à plusieurs de courtiers de banques  .
+<br />
+Vous recevrez plusieurs propositions de differents organismes dans les heures voir minutes qui suivent.
+<br /><br />
+<strong>Vous n'avez pas été contacté ? : Voici une petite liste de courtiers en rachat de pret suceptibles de repondre &agrave; votre demande: </strong>
+<br />
+<br />
+<a href='http://ad.zanox.com/ppc/?18799481C1162786223T' target='_blank'><img src='http://ad.zanox.com/ppv/?24106681C153529191' align='middle' width='120' height='60' border='0' hspace='1' alt='Logo Cofidis 130x68'   >Simulez en ligne vos rachats de crédits avec Cofidis ! </a>
+
+<br />
+<a href='http://tracking.publicidees.com/clic.php?partid=23092&progid=2937&promoid=76838' target='_blank'>
+    <img src='http://www.meilleurs-credits.com/images/123credit.jpg' border='0' align='middle'>
+    Courtier de banques specialiste du rachat de credit
+</a>
+";
+
+}
+
+$objet = "$nom votre demande rachat credit";
+$contenu = "<html><body>
+<a href='http://www.1rachatdecredits.com' target='_blank'>http://www.1rachatdecredits.com</a>
+<p>$nom $prenom etude personnelle gratuite : </p>".$partenaire."
+<br /><br />
+<br />Cordialement,
+<br />Le Webmaster
+<br />
+<a href='http://www.1rachatdecredits.com'>www.1rachatdecredits.com</a><br />
+<br /></body></html>";
+
+$contenu2 = "Demande de rachat $nabi  $nom";
+mysql_query($requete2, $db) or die(mysql_error($db));
+mail($Email, $objet, $contenu, $from);
+mail($Email2, $objet, $contenu2, $from);
+
+isset($db) and mysql_ping($db) and mysql_close($db);
+unset($db);
+
+
+// stats clics affilies
+if (isset($_SESSION['stats_clics_affilies']) and !empty($_SESSION['stats_clics_affilies'])) {
+    include_once ('../inc/db_sqlprive.inc');
+    mysql_query(sprintf("UPDATE `stats_clics_affilies` SET `posted_on` = NOW() WHERE `id` = '%d' LIMIT 1;", $_SESSION['stats_clics_affilies']), $db_sp) or debug(mysql_error($db_sp), true);
+    mysql_close($db_sp);
+    unset($db_sp);
+}
+unset($_SESSION['stats_clics_affilies']);
+
+
+echo "<p>Monsieur, Madame <br /><br />";
+
+if ($banque !='Non') {
+    echo " <FONT COLOR='red'>Vous etes en situation de fichage, les courtiers de banques classiques ne pourront traiter votre demande, vous pouvez faire appel a un organisme qui ne demande pas de justificatifs ci dessous :</font><br />
+                          <br />
+
+ <table width='640' border='0' cellpadding='2' cellspacing='2'>
+		    
+ <tr style='border-bottom:1px solid #333333;border-top:1px solid #333333;border-left:1px solid #333333;border-right:1px solid #333333;'>
+        <td bgcolor='#EFEFEF'><a href='http://ad.zanox.com/ppc/?27345794C1408056123T' target='_blank'><img src='http://ad.zanox.com/ppv/?27345794C1408056123' align='left' border='0' hspace='1' alt='Cetelem'></td>
+    <td valign='middle' bordercolor='0' bgcolor='#EFEFEF'> <br />
+      Credit et rachat de credit avec ou sans tresorerie inferieur a 15 000 euros sans justificatifs</td>
+        <td bgcolor='#EFEFEF'><a href='http://ad.zanox.com/ppc/?27345794C1408056123T' target='_blank'><br /><br />Simulation en ligne &gt;&gt;&gt;</a></td>
+   </tr>
+	 
+	  <tr style='border-top:1px solid #333333;border-bottom:1px solid #333333;border-left:1px solid #333333;border-right:1px solid #333333;'>
+        <td width='139' bgcolor='#EFEFEF'><a href='http://ad.zanox.com/ppc/?18799481C1162786223T' target='_blank'><img src='http://ad.zanox.com/ppv/?24106681C153529191' align='left' width='120' height='60' border='0' hspace='1' alt='Logo Cofidis 130x68'   > </a></td>
+        <td width='322' valign='middle' bgcolor='#EFEFEF'><br />
+        A partir de 3000 euros avec Cofidis <br />
+<img src='http://ad.zanox.com/ppv/?27360292C2023777554' align='bottom' width='1' height='1' border='0' hspace='1'><a href='http://ad.zanox.com/ppc/?27360292C2023777554T' target='_blank'>Regroupez vos crédits à la consommation en un seul et réduisez vos mensualités !</a> Sans justificatifs</td>
+        <td width='159' bgcolor='#EFEFEF'><a href='http://ad.zanox.com/ppc/?27360292C2023777554T' target='_blank'><br />
+        <br />Simulation en ligne &gt;&gt;&gt;</a> </td>
+      </tr> 
+	   <tr style='border-top:1px solid #333333;border-bottom:1px solid #333333;border-left:1px solid #333333;border-right:1px solid #333333;'>
+        <td width='139' bgcolor='#EFEFEF'><a href='http://clk.tradedoubler.com/click?p=233706&amp;a=2384242&amp;g=21744040&amp;url=http://www.franfinance.fr?idt=MM_2957-2' target='_blank'><img src='http://impgb.tradedoubler.com/imp?type(img)g(21744040)a(2384242)' border='0' align='left'></a></td>
+        <td width='322' valign='middle' bgcolor='#EFEFEF'><br />
+        Credit en ligne , pret perso, auto, travaux .. </td>
+        <td width='159' bgcolor='#EFEFEF'><a href='http://clk.tradedoubler.com/click?p=233706&amp;a=2384242&amp;g=21744040&amp;url=http://www.franfinance.fr?idt=MM_2957-2' target='_blank'><br />
+         <br />Simulation en ligne &gt;&gt;&gt;</a> </td>
+      </tr>
+</table>
+
+<br />
+<br /><br />
+</p>";
+ echo $pubgoogle;
+}
+elseif ($total_solde_pret_immo_rachete >= 1 and ($total_solde_pret_conso_racheter + $montant_autres_dettes) <= 5000) {
+    echo "Vous avez fait une demande renégociation de credit (1 seul credit immobilier) votre demande ne peut etre traitée par un courtier ordinaire<br />Vous devez faire appel a un courtier spécialisé en renégociation de credit, nous vous conseillons <br /><a href='http://tracker.affility.com/collecte/?action=mailredirect&c=griqwpa10bgsjjooa51cntklji3510'>Meilleurtaux.com spéciliste en renégociation de credit immobilier</a> </p>
+<br /><br /></p>";
+ echo $pubgoogle;
+}
+elseif (($total_solde_pret_conso_racheter + $mon_souh + $total_solde_pret_immo_rachete) <= 15000) { echo "<FONT COLOR='red'>Votre demande de Rachat est inferieure à 16000 euros, elle ne peut etre acceptée par un courtier de banques classique vous devez faire une demande à l' organisme specialisé ci dessous : </font> <br />
+                          <br />
+
+
+ <table width='640' border='0' cellpadding='2' cellspacing='2'>
+		    
+ <tr style='border-bottom:1px solid #333333;border-top:1px solid #333333;border-left:1px solid #333333;border-right:1px solid #333333;'>
+        <td bgcolor='#EFEFEF'><a href='http://ad.zanox.com/ppc/?27345794C1408056123T' target='_blank'><img src='http://ad.zanox.com/ppv/?27345794C1408056123' align='left' border='0' hspace='1' alt='Cetelem'></td>
+    <td valign='middle' bordercolor='0' bgcolor='#EFEFEF'> <br />
+      Credit et rachat de credit avec ou sans tresorerie inferieur a 15 000 euros sans justificatifs</td>
+        <td bgcolor='#EFEFEF'><a href='http://ad.zanox.com/ppc/?27345794C1408056123T' target='_blank'><br /><br />Simulation en ligne &gt;&gt;&gt;</a></td>
+   </tr>
+	 
+	  <tr style='border-top:1px solid #333333;border-bottom:1px solid #333333;border-left:1px solid #333333;border-right:1px solid #333333;'>
+        <td width='139' bgcolor='#EFEFEF'><a href='http://ad.zanox.com/ppc/?18799481C1162786223T' target='_blank'><img src='http://ad.zanox.com/ppv/?24106681C153529191' align='left' width='120' height='60' border='0' hspace='1' alt='Logo Cofidis 130x68'   > </a></td>
+        <td width='322' valign='middle' bgcolor='#EFEFEF'><br />
+        A partir de 3000 euros avec Cofidis <br />
+<img src='http://ad.zanox.com/ppv/?27360292C2023777554' align='bottom' width='1' height='1' border='0' hspace='1'><a href='http://ad.zanox.com/ppc/?27360292C2023777554T' target='_blank'>Regroupez vos crédits à la consommation en un seul et réduisez vos mensualités !</a> Sans justificatifs</td>
+        <td width='159' bgcolor='#EFEFEF'><a href='http://ad.zanox.com/ppc/?27360292C2023777554T' target='_blank'><br />
+        <br />Simulation en ligne &gt;&gt;&gt;</a> </td>
+      </tr> 
+	   <tr style='border-top:1px solid #333333;border-bottom:1px solid #333333;border-left:1px solid #333333;border-right:1px solid #333333;'>
+        <td width='139' bgcolor='#EFEFEF'><a href='http://clk.tradedoubler.com/click?p=233706&amp;a=2384242&amp;g=21744040&amp;url=http://www.franfinance.fr?idt=MM_2957-2' target='_blank'><img src='http://impgb.tradedoubler.com/imp?type(img)g(21744040)a(2384242)' border='0' align='left'></a></td>
+        <td width='322' valign='middle' bgcolor='#EFEFEF'><br />
+        Credit en ligne , pret perso, auto, travaux .. </td>
+        <td width='159' bgcolor='#EFEFEF'><a href='http://clk.tradedoubler.com/click?p=233706&amp;a=2384242&amp;g=21744040&amp;url=http://www.franfinance.fr?idt=MM_2957-2' target='_blank'><br />
+         <br />Simulation en ligne &gt;&gt;&gt;</a> </td>
+      </tr>
+</table>
+
+<br />
+<br /><br />
+</p>";
+echo $pubgoogle;}
+
+elseif ($profession_emprunteur =='Fonctionnaire (contractuel, titulaire)' or $profession_coemprunteur =='Fonctionnaire (contractuel, titulaire)'){echo   $pubfonctionnaire; 
+         echo $pubgoogle;}
+
+elseif ($nabi != 11939) {
+    echo $pub;
+    echo $pubgoogle;
+}
+
+else {
+    echo "Votre dossier va être etudi&eacute; par les societes de courtages en ligne partenaires de 1rachatdecredits.com (r&eacute;ponse rapide) <br /> <br /></p>";
+
+ echo " ";
+                            }    ?>
+

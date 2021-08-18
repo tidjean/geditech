@@ -1,0 +1,40 @@
+span.color {
+    font-weight: bold;
+    border-bottom: 1px dashed orange;
+}
+
+legend {
+    color: #F5832B;
+}
+
+#formulaire h2 {
+    font-size: 25px;
+}
+
+input[type=submit] {
+    background-color: #005880;
+    color: #fff;
+    font-weight: bold;
+    font-style: normal;
+}
+
+.submit {
+    margin-top: 20px;
+    margin-bottom: 20px;
+}
+
+#formulaire button {
+    background-color: #f8fbff;
+}
+
+@media (min-width: 768px) {
+    #formulaire .pret .control-label {
+        text-align: center;
+    }
+}
+
+#commentaire label {
+    text-align: left;
+}
+
+

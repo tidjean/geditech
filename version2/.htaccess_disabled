@@ -1,0 +1,370 @@
+# ---------------------------------------------------------------------------------
+# DO NOT EDIT BELOW THIS LINE, UNLESS YOU FULLY UNDERSTAND THE IMPLICATIONS
+# Any change lines below can cause errors in the functioning of the software.
+# ---------------------------------------------------------------------------------
+
+
+################
+### DEFAULTS ###
+################
+
+AcceptPathInfo Off
+
+Options -Indexes -MultiViews +FollowSymLinks
+#Options -ExecCGI
+#IndexIgnore *
+
+# Next lines work only if dedicated server
+#ServerSignature EMail
+
+# We don't need to tell everyone we're Apache.
+ServerSignature Off
+
+DefaultLanguage en
+
+AddDefaultCharset utf-8
+AddCharset utf-8 .php .phtml .phtm .html .htm .css .js .xml .rss .json .txt
+
+
+<IfModule mod_dir.c>
+	DirectoryIndex index.html index.php
+</IfModule>
+
+
+<IfModule mod_mime.c>
+	# pour les icons
+	AddType image/x-icon .ico
+	# pour IE le fichier qui traite les PNG transparentes
+	AddType text/x-component .htc
+</IfModule>
+
+
+<IfModule mod_env.c>
+	SetEnv TIMEZONE Europe/Paris
+	ServerSignature EMail
+	# Register globals off
+	SetEnv REGISTER_GLOBALS 0
+
+
+    # Software identification
+    SetEnv CMS_MAIL "contact@geditech.com"
+    SetEnv CMS_COMPANY ""
+    SetEnv CMS_AUTHOR ""
+    SetEnv CMS_WEB "http://www.geditech.com"
+
+	# nu stiu exact
+	BrowserMatch "MSIE" brokenvary=1
+	BrowserMatch "Mozilla/4.[0-9]{2}" brokenvary=1
+	BrowserMatch "Opera" !brokenvary
+
+	# evita prefetch
+	SetEnvIfNoCase X-Forwarded-For .+ proxy=yes
+	SetEnvIfNoCase X-moz prefetch no_access=yes
+
+	SetEnvIf brokenvary 1 force-no-vary
+
+    ## mode (default|development|production)
+    SetEnv CMS_MODE "production"
+
+    SetEnv PHP_VER 5_TEST
+</IfModule>
+
+
+### ERRORS ###
+ErrorDocument 403 "Error 403<br /> Go to <a href='index.html'>homepage</a>"
+ErrorDocument 404 "Error 404<br /> Go to <a href='index.html'>homepage</a>"
+
+
+### SECURITY ###
+# Prevent viewing of htaccess and other .ht files
+<Files ~ "^\.ht">
+    order allow,deny
+    satisfy all
+</Files>
+
+
+<Files .staccess>
+    deny from all
+</Files>
+
+
+# Deny most common except .php (Also protects your .tpl template files)
+<FilesMatch "\.(db|inc|tpl|tmpl|h|ihtml|sql|ini|configuration|config|class|bin|spd|sys|cfg|cpl|tmp|log|err)$">
+    order allow,deny
+    satisfy all
+</FilesMatch>
+
+
+<FilesMatch "\.(css|js|txt)$">
+	AddDefaultCharset UTF-8
+	DefaultLanguage en-US
+</FilesMatch>
+
+
+
+### REWRITE ENGINE ###
+<IfModule !mod_rewrite.c>
+    # ugly ugly hack to detect missing mod_rewrite
+    # RedirectMatch must be to an absolute destination, so forces 500 error...
+    ErrorDocument 500 "Software error: Apache does not have mod_rewrite loaded. Please check your Apache setup."
+    RedirectMatch 302 .* redirectmatch.html
+</IfModule>
+
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    #RewriteBase /v2/
+    Options +FollowSymlinks
+
+    # Detect HTTP_PROTOCOL/SERVER_PORT
+	RewriteCond %{SERVER_PORT}s ^(443(s)|[0-9]+s)$
+	RewriteRule ^(.*)$ - [E=HTTP_PROTOCOL:http%2]
+
+    # Force "www" if can
+    RewriteCond %{HTTP_HOST} !^([a-z0-9\-_]{3,})$ [NC] # Local/Intranet
+    RewriteCond %{HTTP_HOST} !^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$ [NC] # IP address
+    RewriteCond %{HTTP_HOST} !^(www|[a-z0-9\-]+)\.([a-z0-9\-]{3,63})\.([a-z]{2,6})$ [NC] # Internet
+	RewriteRule ^(.*)$ %{ENV:HTTP_PROTOCOL}:\/\/www\.%{HTTP_HOST}%{REQUEST_URI} [R=301,QSA,L]
+
+    # Clean up request of index file to /
+	RewriteCond %{THE_REQUEST} ^GET\ /([^/]+/)?(index\.html?|(default|home|index)\.php)\ HTTP/
+	RewriteRule ^(.*)$ %{ENV:HTTP_PROTOCOL}:\/\/%{HTTP_HOST}\/%1 [R=301,QSA,L]
+
+    # If development mode, deny any request from Internet network but allow IP of developer
+    RewriteCond %{ENV:CMS_MODE} ^development$
+    RewriteCond %{HTTP_HOST} ^(www|[a-z0-9\-]+)\.([a-z0-9\-]{3,63})\.([a-z]{2,6})$ [NC] # Internet
+    RewriteCond %{REMOTE_ADDR} !^82\.645\.98\.345$
+    RewriteRule ^(.*)$ - [L,F]
+
+    # fix HTTP_AUTHORIZATION for OVH hosting
+    RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+
+	# ok # security directories
+	RewriteRule ^(constants|inc|pages)(\/)?$ - [F,L]
+
+	# ok # Block any URI protocol in the request
+	RewriteCond %{REQUEST_URI} (s?ftps?|https?):|/etc/ [NC,OR]
+	RewriteCond %{QUERY_STRING} (s?ftps?|https?):|/etc/ [NC]
+	RewriteRule .* - [F,L]
+
+	# ok # block pre-fetch requests with X-moz headers (impiedica Mozilla sa predescarce celelalte linkuri din pagina activã)
+	RewriteCond %{X-moz} ^prefetch
+	RewriteRule ^.* - [F]
+	RewriteCond %{ENV:no_access} yes
+	RewriteRule .* - [F,L]
+
+	# ok ### DENY REQUEST BASED ON REQUEST METHOD ###
+	RewriteCond %{REQUEST_METHOD} ^(TRACE|TRACK|OPTIONS)$ [NC]
+	RewriteRule ^.*$ - [F]
+
+    # ok # protect .htaccess
+	RewriteRule ^\.htaccess$ - [F]
+
+    # ok # SECURITY
+    # deny request with out header HTTP_HOST
+    RewriteCond %{HTTP_HOST} ^$
+	RewriteRule .* - [F,NS,L]
+
+    # Attake phpbb
+    RewriteCond %{HTTP_USER_AGENT} ^LWP|^visualcoders|^envidiosos|^civa|^filepack.superbr.org|rush=([^&]+)|^(.*)wget(.*) [NC,OR]
+    # Check for AWStats exploits and redirect them to a phantom site
+    RewriteCond %{QUERY_STRING} ^(.*)configdir(.*) [NC]
+    # Un hôte qui tente de se cacher dans une reverse DNS lookup
+    RewriteCond %{REMOTE_HOST} ^private$ [NC,OR]
+    # Sites de surveillance du Web (peut nécessiter ipchains)
+    RewriteCond %{HTTP_USER_AGENT} traffixer|netfactual|netcraft [NC,OR]
+    # Un faux referrer souvent utilisé
+    RewriteCond %{HTTP_USER_AGENT} ^[^?]*iaea\.org [NC,OR]
+    # Le referrer "addresses.com" est utilisé par un email address extractor
+    RewriteCond %{HTTP_USER_AGENT} ^[^?]*addresses\.com [NC,OR]
+    # Un faux referrer utilisé en conjonction avec un formmail exploits
+    RewriteCond %{HTTP_USER_AGENT} ^[^?]*\.ideography\.co\.uk [NC]
+    RewriteRule ^(.*)$ http:\/\/www\.google\.ro [R,L]
+
+    # Block out any script trying to set a mosConfig value through the URL
+    RewriteCond %{QUERY_STRING} mosConfig_[a-zA-Z_]{1,21}(=|\%3D) [OR]
+    # Block out any script trying to base64_encode crap to send via URL
+    RewriteCond %{QUERY_STRING} base64_encode.*\(.*\) [OR]
+    # Block out any script that includes a < script > tag in URL
+    RewriteCond %{QUERY_STRING} (\<|%3C).*script.*(\>|%3E) [NC,OR]
+    # Block out any script trying to set a PHP GLOBALS variable via URL
+    RewriteCond %{QUERY_STRING} GLOBALS(=|\[|\%[0-9A-Z]{0,2}) [OR]
+    # Block out any script trying to modify a _REQUEST variable via URL
+    RewriteCond %{QUERY_STRING} _REQUEST(=|\[|\%[0-9A-Z]{0,2})
+    # Send all blocked request to homepage with 403 Forbidden error!
+    RewriteRule ^(.*)$ index\.php [F,L]
+
+	# Fix hack with string
+    RewriteRule %3Cstring%3Ehttp:\/\/ - [F,L]
+
+	# Fix hack libwww
+    RewriteCond %{HTTP_USER_AGENT} libwww [NC]
+    RewriteRule .* - [F,L]
+
+    # ok #### FIX INFINITE LOOPS ###
+    RewriteCond %{ENV:REDIRECT_STATUS} 200
+    RewriteRule .* - [L]
+
+    # assets
+    RewriteRule ^(favicon\.ico|robots\.txt|(sitemap|feed)\.xml)$ assets\/$1 [L]
+    RewriteRule ^datas\/((fake_)?[0-9]{4}\-[0-9]{2}\-[0-9]{2}\.txt)$ datas\/$1 [L]
+
+    # special
+    # http://www.geditech.com/temoignages-rachat-credit-aquitaine.html
+    RewriteCond $1 temoignages\-rachat\-credit\-([a-z\-0-9]{3,30})\.html$ [NC]
+    RewriteRule ^(.+)$ ?:route=temoignages-regional-rachat-credit.html&_region=%1 [L,QSA]
+    
+     # Mobile Redirection Script rachat de credit
+    RewriteCond %{HTTP_HOST} ^(www\.)(([a-z0-9\-]{3,63})\.([a-z]{2,6}))$ [NC] # Internet
+    RewriteCond $1 formulaire\.html$ [NC]
+    #RewriteCond %{HTTP_HOST} !^(mobile\.) 
+    RewriteCond %{HTTP_USER_AGENT} android|avantgo|blackberry|blazer|compal|elaine|fennec|hiptop|iemobile|ip(hone|od)|iris|kindle|lge\ |maemo|midp|mmp|opera\ m(ob|in)i|palm(\ os)?|phone|p(ixi|re)\/|plucker|pocket|psp|symbian|treo|up\.(browser|link)|vodafone|wap|windows\ (ce|phone)|xda|xiino [NC]
+    #RewriteRule ^(.*)$ %{ENV:asksp}:\/\/mobile\.%{ENV:HTTP_NAME}%{REQUEST_URI} [L,QSA]
+    #2015-11
+    #RewriteRule (.*) http://mobile-rachatcredit.geditech.com [R=301,L,QSA]
+    RewriteRule (.*) http://mobile-rachatcredit.geditech.com/formulairemobile.php [R,L,QSA]
+  
+    
+      
+
+     # Mobile Redirection Script defiscalisation
+    RewriteCond $1 defiscaliser\.htm$ [NC]
+    RewriteCond %{HTTP_HOST} !^(pinel-duflot\.) 
+    RewriteCond %{HTTP_USER_AGENT} android|avantgo|blackberry|blazer|compal|elaine|fennec|hiptop|iemobile|ip(hone|od)|iris|kindle|lge\ |maemo|midp|mmp|opera\ m(ob|in)i|palm(\ os)?|phone|p(ixi|re)\/|plucker|pocket|psp|symbian|treo|up\.(browser|link)|vodafone|wap|windows\ (ce|phone)|xda|xiino [NC]
+    RewriteRule (.*) http://pinel-duflot.geditech.com [R=301,L,QSA]
+    
+      
+      
+    ##############################
+    # Deny any files or directories that exist to be displayed directly - dont change position of this rule
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_FILENAME} !-l
+	#RewriteRule .* - [R=404,L]                          #if uncomment always send 404 on missing files in these folders
+    RewriteRule ^(.+)$ ?:route=$0 [PT,L,QSA,NE]         #if uncomment always redirect to index.php or %{CMS_INDEX}
+
+</IfModule>
+
+
+# php 5
+<IfModule mod_php5.c>
+    php_value register_globals 0
+    php_value magic_quotes_gpc 0
+    php_value session.auto_start 0
+    php_value session.use_only_cookies 0
+    php_value session.use_cookies 1
+    php_value session.use_trans_sid 0
+    php_value url_rewriter.tags 0
+    php_value safe_mode 0
+    php_value expose_php off
+	php_value default_charset UTF-8
+	php_flag display_errors 0
+    php_flag display_startup_errors off
+    php_flag short_open_tag 0
+    php_flag asp_tags 0
+
+    #!!!# be careful when using compression
+	php_flag zlib.output_compression 3
+	php_value zlib.output_compression_level 3
+</IfModule>
+
+
+#### CACHING ####
+# ETag none
+<FilesMatch "\.(gif|bmp|png|jpeg|jpg|ico|swf)$">
+	FileETag none
+</FilesMatch>
+
+
+# ETag
+FileETag All
+<FilesMatch "\.(gif|png|jpe?g|ico|swf|flv|ogg|ogv|mp4|webm|css|js|p?html?)$">
+
+    <IfModule mod_headers.c>
+        # Unset ETag files
+        Header unset ETag
+    	Header unset Last-Modified
+    </IfModule>
+
+    <IfModule !mod_headers.c>
+    	FileETag None
+    </IfModule>
+
+</FilesMatch>
+
+
+
+# Turn on Expires and set default to 0
+<IfModule mod_expires.c>
+	ExpiresActive On
+	ExpiresDefault A0
+	<FilesMatch "\.(ico|flv|pdf|mov|mp3|wmv|ppt)$">
+	  ExpiresDefault A29030400
+	</FilesMatch>
+
+	# Set up caching on media files for 1 week
+	<FilesMatch "\.(gif|jpg|jpeg|png|swf)$">
+		ExpiresDefault A604800
+	</FilesMatch>
+
+	# Set up 2 Hour caching on commonly updated files
+	<FilesMatch "\.(xml|txt|html|htm|js|css)$">
+	  #ExpiresDefault A7200
+      ExpiresDefault A604800
+	</FilesMatch>
+
+	# Force no caching for dynamic files
+	<FilesMatch "\.(php|cgi|pl|htm|html)$">
+	  ExpiresDefault A0
+	</FilesMatch>
+</IfModule>
+
+
+# Headers
+<IfModule mod_headers.c>
+	<FilesMatch "\.(ico|flv|pdf|mov|mp3|wmv|ppt)$">
+		Header append Cache-Control "public"
+	</FilesMatch>
+	<FilesMatch "\.(gif|jpg|png|swf)$">
+		Header append Cache-Control "public, proxy-revalidate"
+	</FilesMatch>
+	<FilesMatch "\.(xml|txt|html|htm|js|css)$">
+		Header append Cache-Control "private, proxy-revalidate, must-revalidate"
+	</FilesMatch>
+	<FilesMatch "\.(html|htm|php)$">
+		Header set Cache-Control "no-cache, no-store, must-revalidate, max-age=0, proxy-revalidate, no-transform"
+		Header set Pragma "no-cache"
+	</FilesMatch>
+	<FilesMatch "\.(html|htm|php)$">
+		Header set ImageToolbar "no"
+	</FilesMatch>
+	<FilesMatch "\.(gif|bmp|png|jpg|ico)$">
+		Header set Expires "Thu, 18 Aug 2012 04:15:00 GMT"
+	</FilesMatch>
+</IfModule>
+
+
+# Optimize pages
+<IfModule mod_gzip.c>
+    mod_gzip_on 					Yes
+	mod_gzip_dechunk  				Yes
+
+    mod_gzip_item_exclude file 		\.(gz|zip)$
+    mod_gzip_item_exclude mime 		^image/
+	mod_gzip_item_include handler   ^cgi-script$
+
+	mod_gzip_item_exclude rspheader ^Content-Encoding:.*gzip.*
+</IfModule>
+
+# Turn Gzip Compression On for js and css
+<IfModule mod_deflate.c>
+	<FilesMatch "\.(js|css)$">
+		SetOutputFilter DEFLATE
+	</FilesMatch>
+</IfModule>
+
+
+# Fix url speelling
+<IfModule mod_speling.c>
+    CheckSpelling Off
+</IfModule>

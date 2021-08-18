@@ -1,0 +1,33 @@
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    Options +FollowSymlinks
+
+    # Detect HTTP_PROTOCOL/SERVER_PORT
+	RewriteCond %{SERVER_PORT}s ^(443(s)|[0-9]+s)$
+	RewriteRule ^(.*)$ - [E=HTTP_PROTOCOL:http%2]
+    
+    # Force "www" if can
+    RewriteCond %{HTTP_HOST} !^([a-z0-9\-_]{3,})$ [NC] # Local/Intranet
+    RewriteCond %{HTTP_HOST} !^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$ [NC] # IP address
+    RewriteCond %{HTTP_HOST} !^(www|[a-z0-9\-]+)\.([a-z0-9\-]{3,63})\.([a-z]{2,6})$ [NC] # Internet
+	RewriteRule ^(.*)$ %{ENV:HTTP_PROTOCOL}:\/\/www\.%{HTTP_HOST}%{REQUEST_URI} [R=301,QSA,L]
+
+    # Clean up request of index file to /
+	RewriteCond %{THE_REQUEST} ^GET\ /([^/]+/)?(index\.html?|(default|home|index)\.php)\ HTTP/
+	RewriteRule ^(.*)$ %{ENV:HTTP_PROTOCOL}:\/\/%{HTTP_HOST}\/%1 [R=301,QSA,L]
+
+    RewriteCond $1 ^export\-([a-f0-9]{8})\.(csv|xml|json)
+    RewriteRule ^(.+)$ export.php?token=%1&format=%2 [L,QSA]
+
+
+    ##############################
+    # Deny any files or directories that exist to be displayed directly - dont change position of this rule
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_FILENAME} !-l
+	#RewriteRule .* - [R=404,L]                          #if uncomment always send 404 on missing files in these folders
+    RewriteRule ^(.+)$ ?:route=$0 [PT,L,QSA,NE]         #if uncomment always redirect to index.php or %{CMS_INDEX}
+
+
+</IfModule>

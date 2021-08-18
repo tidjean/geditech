@@ -1,0 +1,170 @@
+<section id="contenue">
+  <div class="container">
+    <h1 class="titre">Calcul des mensualités de crédit immobilier</h1>
+
+    <div class="row">
+      <div id="calculette" class="col-sm-5">
+        <form id="form_mens" name="form_mens" class="form-horizontal" role="form">
+          <legend class="color">Calculer mes mensualités</legend>
+          <div class="col-md-12 form-group">
+            <label class=" control-label" for="nature">Nature du projet :</label>
+            <div class="col-md-12">
+              <div class="input-group">
+                <span class="input-group-addon"><i class="fa fa-home fa-fw"></i></span>
+                <select id="nature" name="nature" class="form-control" onchange='calculer_mensualite_credit(1)'>
+
+                  <option value="2">Maison particulière - ancien</option>
+                  <option value="4">Appartement - ancien</option>
+                  <option value="1">Maison particulière - neuf</option>
+                  <option value="5">Terrain + Construction</option>
+                  <option value="3">Appartement - neuf</option>
+                  <option value="6">Terrain seul</option>
+                  <option value="7">Construction Seule</option>
+                  <option value="8">VEFA - Maison particulière</option>
+                  <option value="9">VEFA - Appartement</option>
+                  <option value="10">Travaux</option>
+
+                </select>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-12 form-group">
+            <label class=" control-label" for="bien">Valeur du prêt contracté : </label>
+            <div class="col-md-12">
+              <div class="input-group">
+                <input id="bien" name="bien" type="text" class="form-control " onchange='calculer_mensualite_credit(1)' onblur='number_format(this,0);'>
+                <span class="input-group-addon"><i class="fa fa-eur fa-fw"></i></span>
+              </div>
+              <span class="erreur"></span>
+            </div>
+          </div>
+          <div class="col-md-12 form-group">
+            <label class=" control-label" for="apport">Apport initial de l'emprunteur : </label>
+            <div class="col-md-12">
+              <div class="input-group">
+                <input id="apport" name="apport" type="text" class="form-control " onchange='calculer_mensualite_credit(1)' onblur='number_format(this,0);'>
+                <span class="input-group-addon"><i class="fa fa-eur fa-fw"></i></span>
+              </div>
+              <span class="erreur"></span>
+            </div>
+          </div>
+          <div class="col-md-12 form-group">
+            <label class=" control-label" for="assurance_immobiliere"> Assurance immobilière</label> :
+            <div class="col-md-12">
+              <div class="input-group">
+                <select id="duree" name="duree" class="form-control" onchange='calculer_mensualite_credit(1)'>
+
+                  <option value="1">1</option>
+                  <option value="2">2</option>
+                  <option value="3">3</option>
+                  <option value="4">4</option>
+                  <option value="5">5</option>
+                  <option value="6">6</option>
+                  <option value="7">7</option>
+                  <option value="8">8</option>
+                  <option value="9">9</option>
+                  <option value="10">10</option>
+                  <option value="11">11</option>
+                  <option value="12">12</option>
+                  <option value="13">13</option>
+                  <option value="14">14</option>
+                  <option value="15" selected="selected">15</option>
+                  <option value="16">16</option>
+                  <option value="17">17</option>
+                  <option value="18">18</option>
+                  <option value="19">19</option>
+                  <option value="20">20</option>
+                  <option value="21">21</option>
+                  <option value="22">22</option>
+                  <option value="23">23</option>
+                  <option value="24">24</option>
+                  <option value="25">25</option>
+                  <option value="26">26</option>
+                  <option value="27">27</option>
+                  <option value="28">28</option>
+                  <option value="29">29</option>
+                </select>
+                <span class="input-group-addon">ans</span>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-12 form-group">
+            <label class=" control-label" for="taux">Taux du prêt : <a href="javascript:calculer_mensualite_credit(0)">(taux indicatif)</a> </label>
+            <div class="col-md-12">
+              <div class="input-group">
+                <input id="taux" name="taux" size="3" maxlength="4" tabindex="4" type="text" class="form-control " onchange='calculer_mensualite_credit(1)' onblur='number_format(this,2);'>
+                <span class="input-group-addon">%</span>
+              </div>
+              <span class="erreur"></span>
+            </div>
+          </div>
+          <div class="col-md-12 form-group">
+            <label class=" control-label" for="assurance_immobiliere">Assurance immobilière
+            </label>
+            <div class="col-md-12">
+              <div class="input-group">
+                <input id="taux_assurance" name="taux_assurance" type="number" class="form-control" onchange='calculer_mensualite_credit(1)' value="12">
+                <span class="input-group-addon">%</span>
+              </div>
+              <span class="erreur"></span>
+            </div>
+          </div>
+          <div class="col-md-12 form-group">
+            <div class="col-md-12">
+              <div class="input-group">
+
+                <select id="type_assurance" name="type_assurance" class="form-control" onchange='calculer_mensualite_credit(1)'>
+
+                  <option value="tce" selected="selected"> du capital emprunté</option>
+                  <option value="tcr"> du capital restant du</option>
+                </select>
+                <span class="input-group-addon"><i class="fa fa-money fa-fw"></i></span>
+              </div>
+            </div>
+          </div>
+        </form>
+        <div class="col-md-12">
+          <h3 class="text-center">Résultats</h3>
+          <p>Montant Emprunté <span id='idemprunt'></span>
+          </p>
+          <p>Montant Emprunté <span id='idmens'></span>
+          </p>
+          <p> Coût restant du crédit <span id='idcout'></span>
+          </p>
+          <p> Frais de dossier <span id="iddossier"></span>
+          </p>
+          <p> Frais de notaire <span id="idnotaire"></span>
+          </p>
+          <p> Assurance immobilière<span id="idassurance"></span>
+          </p>
+        </div>
+      </div>
+      <div class="col-sm-7">
+        <p>Cette outil vous permet de calculer vos frais ainsi que le montant de vos remboursements mensuels lors d'un pret immobilier, vous pouvez faire varier les taux et le nombre d'annuitées afin d'evaluer votre credit.</p>
+        <h2>Définitions de termes</h2>
+
+        <h3 class="color">Taux indicatif</h3>
+        <p>Taux moyen du marché calculé en fonction de la durée</p>
+        <h3 class="color">Frais de notaire</h3>
+        <p>
+          Ils apparaissent lors d'une transaction immobilière. Suivant la nature de l'achat (ancienneté du logement/propriété) et son prix, leur valeur varie. Il faut considérer ici le prix d'achat net qui se détermine selon la formule suivante :
+          <br>
+          <em>Prix d'achat net = Valeur du prêt contracté - Apport initial de l'emprunteur</em>
+        </p>
+        <h3 class="color">Frais de dossier</h3>
+        <p>Il s'agit des coûts évalués par l'organisme créditeur pour la gestion et l'étude de votre dossier d'emprunt. Même si ils varient selon la nature du prêt et de l'organisme créditeur, ils représentent environ 1% du capital emprunté et sont plafonnés à 900euros. La formule à considérer est donc la suivante :
+
+          <em>Frais de dossier = Valeur du prêt contracté *  0.01 (1%)</em>
+        </p>
+        <h3 class="color">Frais d'assurance</h3>
+        <p> Les frais d'assurance immobilière sont liés aux risques encourus par le ménage relativement à l'habitation et aux mobiliers. Ils constituent donc une garantie face à ces facteurs. L'assurance peut être calculé sur le montant de l'emprunt ou bien sur le crédit restant final (après le remboursement de toutes les mensualités)
+        </p>
+        <h3 class="color">Reste à vivre</h3>
+        <p>Il constitue le montant de revenu restant à la charge de l'emprunteur une fois l'ensemble des charges relatives au remboursement immobilier effectuée. Si ce montant est trop faible par (infèrieur au RMI majorée de 50%) alors l'organisme créditeur peut refuser l'octroi du prêt.
+        </p>
+      </div>
+    </div>
+  </section>
+  <!-- inclusion du fichier javascript pour la calculatrice -->
+  <script src="js/number_format.js" type="text/javascript" charset="utf-8"></script>
+  <script src="js/calculatrice.js" type="text/javascript" charset="utf-8"></script>

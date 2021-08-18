@@ -1,0 +1,120 @@
+lancement du script : 2015-03-09 09:37:18
+'situation_familiale' => 1
+'jour_naissance' => 0
+'mois_naissance' => 0
+'annee_naissance' => 0
+'pays_naissance' => FRANCE
+'cp_naissance' => 49000
+'ville_naissance' => ANGERS
+'nationalite' => FR
+'nombre_enfants' => 0
+'situation_immobiliere' => 2
+'loyer' => 0
+'autre_remboursement' => 2
+'autre_rac' => 2
+'fichage_banque' => 2
+'type_fichage_banque' => 0
+'tresorerie' => 0
+'profession' => 100
+'type_contrat' => 1
+'mois_depuis' => 9
+'annee_depuis' => 1999
+'revenus_mensuels' => 0
+'nombre_mois_revenus' => 12
+'presence_autres_revenus' => 2
+'nb_ligne_credits' => 2
+'optin_solutiondevis' => 0
+'optin_partenaire' => 0
+'divers' => N
+
+
+lancement du script : 2015-03-09 09:42:37
+'situation_familiale' => 1
+'jour_naissance' => 0
+'mois_naissance' => 0
+'annee_naissance' => 0
+'pays_naissance' => FRANCE
+'cp_naissance' => 49000
+'ville_naissance' => ANGERS
+'nationalite' => FR
+'nombre_enfants' => 0
+'situation_immobiliere' => 2
+'loyer' => 0
+'autre_remboursement' => 2
+'autre_rac' => 2
+'fichage_banque' => 2
+'type_fichage_banque' => 0
+'tresorerie' => 0
+'profession' => 100
+'type_contrat' => 1
+'mois_depuis' => 9
+'annee_depuis' => 1999
+'revenus_mensuels' => 0
+'nombre_mois_revenus' => 12
+'presence_autres_revenus' => 2
+'nb_ligne_credits' => 2
+'optin_solutiondevis' => 0
+'optin_partenaire' => 0
+'divers' => N
+
+
+lancement du script : 2016-06-03 17:32:29
+'situation_familiale' => 1
+'jour_naissance' => 0
+'mois_naissance' => 0
+'annee_naissance' => 0
+'pays_naissance' => FRANCE
+'cp_naissance' => 49000
+'ville_naissance' => ANGERS
+'nationalite' => FR
+'nombre_enfants' => 0
+'situation_immobiliere' => 2
+'loyer' => 0
+'autre_remboursement' => 2
+'autre_rac' => 2
+'fichage_banque' => 2
+'type_fichage_banque' => 0
+'tresorerie' => 0
+'profession' => 100
+'type_contrat' => 1
+'mois_depuis' => 9
+'annee_depuis' => 1999
+'revenus_mensuels' => 0
+'nombre_mois_revenus' => 12
+'presence_autres_revenus' => 2
+'nb_ligne_credits' => 2
+'optin_solutiondevis' => 0
+'optin_partenaire' => 0
+'divers' => N
+
+
+lancement du script : 2017-02-20 15:14:00
+'situation_familiale' => 1
+'jour_naissance' => 0
+'mois_naissance' => 0
+'annee_naissance' => 0
+'pays_naissance' => FRANCE
+'cp_naissance' => 49000
+'ville_naissance' => ANGERS
+'nationalite' => FR
+'nombre_enfants' => 0
+'situation_immobiliere' => 2
+'loyer' => 0
+'autre_remboursement' => 2
+'autre_rac' => 2
+'fichage_banque' => 2
+'type_fichage_banque' => 0
+'tresorerie' => 0
+'profession' => 100
+'type_contrat' => 1
+'mois_depuis' => 9
+'annee_depuis' => 1999
+'revenus_mensuels' => 0
+'nombre_mois_revenus' => 12
+'presence_autres_revenus' => 2
+'nb_ligne_credits' => 2
+'optin_solutiondevis' => 0
+'optin_partenaire' => 0
+'divers' => N
+
+

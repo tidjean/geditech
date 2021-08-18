@@ -1,0 +1,44 @@
+leads {
+    background-color: #F9F9F9;
+    font-size: small;
+    margin: 10px auto;
+}
+lead {
+    margin-bottom: 10px;
+    border-bottom: 0px solid gray;
+    float: left;
+    clear: both;
+    background-color: #F1F1F1;
+    white-space: nowrap;
+    /*width: auto!important;*/
+}
+
+id,
+e_nom,e_prenom,e_dob,e_profession,e_anciennete,e_contrat,e_revenus,
+c_nom,c_prenom,c_dob,c_profession,c_anciennete,c_contrat,c_revenus,
+adresse,cp,ville,tel_gsm,tel_fix,email,
+etat_civil,nb_enf,age_enf,
+rev_fonciers,rev_caf,rev_apl,rev_pens_alim,rev_autre,rev_autre_nature,
+logement,valeur_immo,loyer,
+dep_pens_alim,
+immo_crd,immo_mens,
+conso_crd,conso_mens,
+dettes_banque,dettes_autres,dettes_nature,
+tresorerie,
+rac_effectue,ficp,ib,
+commentaires,ip,site_provenance,
+created_on
+{
+    padding:0 4px;
+    border-right: 1px dotted gray;
+    /*width: auto;*/
+    text-align: left;
+}
+
+
+id {color: red;font-weight: bold;float: left;clear: both;width: 30px!important;text-align: right;}
+e_nom,e_prenom,e_dob,c_nom,c_prenom,c_dob {font-weight: bold;}
+e_nom,e_prenom,e_dob,e_profession,e_anciennete,e_contrat,e_revenus {color: green;}
+c_nom,c_prenom,c_dob,c_profession,c_anciennete,c_contrat,c_revenus {color: #339966;}
+adresse,cp,ville {color: gray;}
+tel_gsm,tel_fix,email {color: blue;font-weight: bold;}

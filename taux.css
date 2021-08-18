@@ -1,0 +1,60 @@
+/* Applique au haut du dossier */
+	.dossier2_haut {
+		padding:6px 10px 0px 10px;
+		background-repeat:no-repeat;
+		background-image:url('http://www.geditech.com/images/taux_haut_bleu.jpg');
+		width:210px;
+		height:20px;
+		font-weight:bold;
+		color:white; 
+	}
+/* Applique au milieu du dossier */
+	.dossier2_mil {
+		padding:5px 10px 0px 10px;
+		background-image:url('http://www.geditech.com/images/taux_mil.jpg');
+		background-repeat:repeat-y;
+		width:210px;
+		font-weight:;
+		font-style:normal;
+	    font-size:15px;
+		
+	}
+	
+	.tableau-taux {
+	     
+		 font-weight:normal;
+		font-style:italic;
+		font-size:13px;
+	}
+
+/* Applique au bas du dossier */
+	.dossier2_bas {
+		background-image:url('http://www.geditech.com/images/taux_bas.jpg');
+		background-repeat:no-repeat;
+		width:210px;
+		height:7px;
+	}
+	
+/* Applique au haut du dossier (bas de page) */
+	.dossier_haut_vide {
+		padding:0px 10px 0px 10px;
+		background-image:url('images/taux_haut_vide.jpg');
+		background-repeat:no-repeat;
+		width:214px;
+		height:10px;
+		font-weight:bold;
+	}
+	.corr_bug { clear:both; visibility:hidden; line-height:0; }
+
+hr {
+    clear: both;
+    border:0 none;
+    height:1px;
+    background:#333;
+    background: -webkit-gradient(linear, left top, right top, color-stop(0%,hsla(0,0%,0%,0)), color-stop(50%,hsla(0,0%,0%,.75)), color-stop(100%,hsla(0,0%,0%,0)));
+    background: -webkit-linear-gradient(left, hsla(0,0%,0%,0) 0%, hsla(0,0%,0%,.75) 50%, hsla(0,0%,0%,0) 100%);
+    background:    -moz-linear-gradient(left, hsla(0,0%,0%,0) 0%, hsla(0,0%,0%,.75) 50%, hsla(0,0%,0%,0) 100%);
+    background:     -ms-linear-gradient(left, hsla(0,0%,0%,0) 0%, hsla(0,0%,0%,.75) 50%, hsla(0,0%,0%,0) 100%);
+    background:      -o-linear-gradient(left, hsla(0,0%,0%,0) 0%, hsla(0,0%,0%,.75) 50%, hsla(0,0%,0%,0) 100%);
+    background:         linear-gradient(left, hsla(0,0%,0%,0) 0%, hsla(0,0%,0%,.75) 50%, hsla(0,0%,0%,0) 100%);
+}

@@ -1,0 +1,642 @@
+<?php
+
+
+
+/**
+
+* @software Script Courtier
+
+* @version v2
+
+* @date 2013-04-01
+
+* @description distribution leads RAC
+
+* @developpeur WGR Studio
+
+* @proprietaire SARL GEDITECH
+
+**/
+
+
+
+
+
+// start php
+
+ob_start();
+
+
+// check value of $_SERVER requires
+
+(!isset($_SERVER['HTTP_HOST']) or empty($_SERVER['HTTP_HOST'])) and $_SERVER['HTTP_HOST'] = null;
+
+is_null($_SERVER['HTTP_HOST']) and exit('#'.__line__.' Oups! The value of $_SERVER["HTTP_HOST"] is required and she can not be empty.');
+
+
+
+
+
+// Constants start time and memory usage
+
+define('FILE_START_TIME', microtime(true));
+
+define('FILE_START_MEMORY', memory_get_usage());
+
+
+
+
+
+// set constants
+
+define('INDEX', pathinfo(__file__, PATHINFO_BASENAME));
+
+define('DS', DIRECTORY_SEPARATOR);
+
+define('CMS_ROOT', '.'.DS);
+
+
+
+// Set the full path to the docroot
+
+define('PATH_ROOT', (defined('__DIR__')?__dir__:dirname(realpath(__file__))).DS);
+
+
+
+// If the front controller is a symlink, change to the real path root
+
+is_link(PATH_ROOT) and chdir(dirname(realpath(__file__)));
+
+
+
+
+
+// incluse basic inc
+
+require_once ('../inc/initializing.inc');
+
+require_once ('../inc/functions.inc');
+
+
+
+
+
+// HTML URI constants
+
+define('HTTP_HOST', 'www.geditech.com');
+
+define('HTTP_PROTOCOL', 'http://');
+
+define('HTTP_ROOT', dirname(htmlentities(env('PHP_SELF'), ENT_QUOTES)).'/');
+
+
+
+
+
+// only if Internet
+
+if (defined('WGRSTUDIO') and WGRSTUDIO) {
+
+  error_reporting(E_ALL | E_STRICT);
+
+  ini_set('display_errors', true);
+
+  ini_set('html_errors', true);
+
+  ini_set('display_startup_errors', true);
+
+  ini_set('log_errors', true);
+
+  ini_set('error_prepend_string', '<font color="red">');
+
+  ini_set('error_append_string', '</font>');
+
+  ini_set('ignore_repeated_errors', false);
+
+}
+
+
+
+
+
+// check again
+
+(defined('WGRSTUDIO') and is_bool(WGRSTUDIO)) or define('WGRSTUDIO', false);
+
+
+
+
+
+// Classes
+
+# request
+
+include_once ('../inc/lib.requests.inc');
+
+$request = new Requests();
+
+
+
+
+
+// predefine
+
+$__ = array();
+
+$__['YmdHis'] = date('YmdHis');
+
+$__['Y-m-d H:i:s'] = date('Y-m-d H:i:s');
+
+$__['Y-m-d'] = date('Y-m-d');
+
+$__['H:i:s'] = date('H:i:s');
+
+$__['Ym'] = date('Ym');
+
+$__['Y'] = date('Y');
+
+$__['Y-m-d H:i:s -2min'] = date('Y-m-d H:i:s', strtotime('-2 minute'));
+
+#debug($__);
+
+
+
+
+
+// Check valid requests
+
+# date
+
+is_null($request->get('date')) or ((bool)preg_match('~(20)\d{2}[\-](0?[1-9]|1[0-2])[\-](0?[1-9]|[12][0-9]|3[01])~', $request->get('date')) and $request->get('date') <= $__['Y-m-d']) or exit(header('Status : 401 Unauthorized').header('HTTP/1.1 401 Unauthorized'));
+
+
+
+
+
+// connect to db
+
+# geditech
+
+include_once ('../inc/db_sqlprive.inc');
+
+//(isset($db) and mysql_ping($db)) or exit('No connection to SQL Prive');
+
+# rachatdecredit.org
+
+include_once ('../inc/db_rachatdecredit.org.inc');
+
+//(isset($db_rdc) and mysql_ping($db_rdc)) or exit('No connection to SQL RDC');
+
+include_once('./inc/function_webservice.php');
+
+
+
+// log
+
+$_log = array();
+
+$_log[] = "lancement fichier ".INDEX."";
+
+
+
+
+
+// ini
+
+$t_i = array();
+
+# sql
+
+$q = "SELECT `key`, IF(`key` = 'strftime_day', DATE_FORMAT(CURDATE(), '%a'), `value`) as `value` FROM `sc_settings` ORDER BY `key`";
+
+#debug($q, true);
+
+# run
+
+$q = $db_sp->query($q);
+
+# if results
+
+if ((bool)$q->rowCount()) {
+
+  // process
+
+  while ($t = $q->fetch()) {
+
+    $t_i[$t['key']] = $t['value'];
+
+  }
+
+  unset($t);
+
+
+
+  // log
+
+  $_log[] = "#".__line__." récupération des paramètres du logiciel";
+
+}
+
+# optimize
+
+//isset($q) and is_resource($q) and mysql_free_result($q);
+
+unset($q);
+
+
+
+// fix $t_i
+
+# prevent hacking
+
+unset($t_i['admin_username'], $t_i['admin_password']);
+
+#debug($t_i, true);
+
+
+
+
+
+// get courtier
+
+# query string
+
+$qc = "SELECT * FROM `sc_courtiers` WHERE `code_courtier`= 'hsc_neodevis_immo' AND `export_method` = 'webservice' ORDER BY `order`";
+
+#debug($qc, true);
+
+# run
+
+$qc = $db_sp->query($qc);
+
+# if results
+
+if ((bool)$qc->rowCount()) {
+
+  # fetch
+
+  while ($c = $qc->fetch()) {
+
+    #debug($c);
+    echo $c['uuid']."<br>";
+
+
+    if (!file_exists('./inc/webservice_'.$c['uuid'].'_neodevis_immo.inc')) {
+
+      // go to next courtier
+
+      continue;
+
+    }
+    else {
+      echo './inc/webservice_'.$c['uuid'].'_neodevis_immo.inc present<br>';
+
+    }
+
+
+
+
+
+    // boucle des leads
+
+    $qsl = sprintf("
+
+    SELECT
+
+    `ss`.`id`,
+
+    `ss`.`prix`,
+
+    `l4s`.`ident`,
+
+    `l4s`.`e_nom`,
+
+    `l4s`.`e_prenom`,
+
+    `l4s`.`e_dob`,
+
+    `l4s`.`e_profession`,
+
+    `l4s`.`e_anciennete`,
+
+    `l4s`.`e_contrat`,
+
+    `l4s`.`e_revenus`,
+
+    `l4s`.`c_nom`,
+
+    `l4s`.`c_prenom`,
+
+    `l4s`.`c_dob`,
+
+    `l4s`.`c_profession`,
+
+    `l4s`.`c_anciennete`,
+
+    `l4s`.`c_contrat`,
+
+    `l4s`.`c_revenus`,
+
+    `l4s`.`adresse`,
+
+    `l4s`.`cp`,
+
+    `l4s`.`ville`,
+
+    `l4s`.`tel_gsm`,
+
+    `l4s`.`tel_fix`,
+
+    `l4s`.`email`,
+
+    `l4s`.`etat_civil`,
+
+    `l4s`.`nb_enf`,
+
+    `l4s`.`age_enf`,
+
+    `l4s`.`rev_fonciers`,
+
+    `l4s`.`rev_caf`,
+
+    `l4s`.`rev_apl`,
+
+    `l4s`.`rev_pens_alim`,
+
+    `l4s`.`rev_autre`,
+
+    `l4s`.`rev_autre_nature`,
+
+    `l4s`.`logement`,
+
+    `l4s`.`valeur_immo`,
+
+    `l4s`.`loyer`,
+
+    `l4s`.`dep_pens_alim`,
+
+    `l4s`.`immo_crd`,
+
+    `l4s`.`immo_mens`,
+
+    `l4s`.`conso_crd`,
+
+    `l4s`.`conso_mens`,
+
+    `l4s`.`dettes_banque`,
+
+    `l4s`.`dettes_autres`,
+
+    `l4s`.`dettes_nature`,
+
+    `l4s`.`tresorerie`,
+
+    `l4s`.`rac_effectue`,
+
+    `l4s`.`ficp`,
+
+    `l4s`.`ib`,
+
+    `l4s`.`commentaires`,
+
+    `l4s`.`ip`,
+
+    `l4s`.`site_provenance`,
+
+    `l4s`.`date`,
+
+    /*`l4s`.`created_on`,*/
+
+    `ss`.`datetime_sale` as `created_on`
+
+
+
+    FROM `sc_leads_4sale` `l4s`
+
+    RIGHT JOIN `sc_stats_sales` `ss` ON `ss`.`id_leads_4sale` = `l4s`.`id`
+
+
+
+    WHERE `ss`.`id_courtier` = '%d'
+
+    AND `ss`.`exported` = 'no'
+
+    ", //
+
+    $c['id'] //
+
+  );
+
+
+
+  // append order and limit
+
+  $qsl .= ("
+
+  ORDER BY DATE_FORMAT(`ss`.`datetime_sale`, '%Y%m%d%H%i%s') DESC, `ss`.`id` DESC
+
+  LIMIT 0, 1
+
+  ");
+
+  #debug($qsl, true);
+
+  echo $qsl."<hr>";
+
+  # run
+
+  $qsl = $db_sp->query($qsl);
+
+  # if results
+  echo $qsl->rowCount()."<hr>";
+  if ((bool)$qsl->rowCount()) {
+
+
+
+
+
+    // process
+
+    while ($l = $qsl->fetch()) {
+
+
+
+      // reset error
+
+      $l_error = array();
+
+
+
+      // process
+
+      #!!!# use include and not include_once
+      print_r($l);
+      echo "<hr>";
+      include ('./inc/webservice_'.$c['uuid'].'_neodevis_immo.inc');
+      //print_r($t_fields);
+      // if error
+
+      if (count($l_error)) {
+
+
+
+        debug($l_error);
+
+
+
+
+
+      }
+
+      // else if anything it's ok
+
+      else {
+
+        // update datetime_export
+        $db_sp->query(sprintf("UPDATE `sc_stats_sales` SET `datetime_export` = '%s', `exported` = 'webservice', `comments`='test' WHERE `id` = '%d' AND `exported` = 'no' LIMIT 1", $__['Y-m-d H:i:s'], $l['id']));
+
+      }
+
+
+
+      // clean up
+
+      unset($l_error);
+
+
+
+      // flush
+
+      flush();
+
+
+
+      // clean up
+
+      unset($l);
+
+    }
+
+
+
+
+
+    // clean up
+
+    unset($cols);
+
+
+
+  }
+
+  else {
+
+    print 'no leads for '.$c['fullname'].'<br />';
+
+  }
+
+  # optimize
+
+  //is_resource($qsl) and mysql_free_result($qsl);
+
+  unset($qsl);
+
+
+
+
+
+  // update last export
+
+  WGRSTUDIO or $db_sp->query(sprintf("UPDATE `sc_courtiers` SET `last_export` = '%s' WHERE `id` = '%d' LIMIT 1", $__['Y-m-d H:i:s'], $c['id']));
+
+
+
+  // clean up
+
+  unset($c);
+
+}
+
+}
+
+else {
+
+  print 'no courtiers';
+
+}
+
+# optimize
+
+//isset($qc) and is_resource($qc) and mysql_free_result($qc);
+
+unset($qc);
+
+
+
+
+
+// close db
+
+//isset($db) and mysql_ping($db) and mysql_close($db);
+
+unset($db);
+
+
+
+
+
+// clean up
+
+unset($t_i);
+
+
+
+
+
+// log
+
+#debug($_log);
+
+unset($_log);
+
+
+
+
+
+// clean up
+
+unset($__);
+
+
+
+
+
+if (false and WGRSTUDIO) {
+
+  // infos output
+
+  print //
+
+  sprintf('<br />Fichier %s exécuté le %s', INDEX, fix_strftime(date('Y-m-d H:i:s'), '%d %B %Y à', true)). //
+
+  sprintf('<br />Execution time : %s sec.', number_format((microtime(true) - FILE_START_TIME), 4)). //
+
+  sprintf('<br />Memory usage : start %s; end %s; real %s', convert_size(FILE_START_MEMORY), convert_size(memory_get_usage()), convert_size(memory_get_usage(true))) //
+
+  ;
+
+}
+
+
+
+
+
+// end php
+
+ob_end_flush();
+
+
+
+
+
+// -EOF-

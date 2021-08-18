@@ -1,0 +1,295 @@
+@charset "utf-8 ";
+@import url(reset.css);
+@import url(fonts.css);
+
+/* html */
+html {background-color:white; height:100%;}
+/* body */
+body {background-color:transparent; font-size:13px; line-height:18px; word-spacing:normal; font-family:Arial, Helvetica, Sans-Serif; color:#005880; height:100%;}
+html>body{min-height:100%; height:auto;}
+/* main */
+body div#main {width:1024px!important; min-height:500px; height:auto; text-align:left; vertical-align:top; margin:0 auto;}
+/* head */
+body div#main div.head {background: url(images/header.png) no-repeat right 24px transparent; width:100%!important; min-height: 150px;height: auto!important;}
+/* logo */
+body div#main div.head a {text-decoration:none; float:left; clear:right; margin-top:3px; padding:0; text-align:left; color:#D0910B; font-family:'OpenSansRegular'; font-size:24px; font-weight:bold; line-height:26px;}
+body div#main div.head a img {width:300px;height:auto;border:0 none;}
+/* navigation */
+body div#main div.head ul.navigation {margin-top:-10px;float:left;clear: both;width:100%!important;}
+body div#main div.head ul.navigation li {display:block; float:left; white-space: nowrap; text-align:left;vertical-align: middle;line-height: 28px;letter-spacing: normal;padding: 0; color: #016390; text-decoration: underline;font-weight: bold;font-size: 13px;border:0px solid red;}
+body div#main div.head ul.navigation li a {display: block; text-decoration:none; font-family:Arial; font-size:13px; font-weight:bold; color:#016390; margin: 2px 6px 2px 5px; padding:0 8px;background-color: #D4D4D4;border-width:0px;-webkit-border-radius:4px;-moz-border-radius:4px;border-radius:4px;behavior: url(assets/ie-css3.htc);}
+body div#main div.head ul.navigation li a:hover {background-color: #F5832B;color: white;}
+body div#main div.head ul.navigation li span {display: block;float: left;clear: right; width:18px; height:18px;line-height: normal; font-size: 1px; margin: 6px 9px 0 0; background-color: #F5832B;color: #F5832B;text-decoration: none;}
+
+
+/* balises h1-6 */
+h1 {background-color:#005880;color:white;font-size:20px;line-height: 24px;padding:5px 0 3px 10px;margin-top: 1px; border: 1px solid #005880;-webkit-border-radius:8px;-moz-border-radius:8px;border-radius:8px;behavior: url(assets/ie-css3.htc);}
+h2 {color:#005880;font-size: 20px;margin-top: 10px;}
+h2 span {display: block;float: left;width:18px; height:18px; margin-right:7px; background-color: #F5832B;color: #F5832B;}
+h3, h4, h5, h6 {float: left;clear: both;width: 100%;margin-top: 20px;color:#005880;}
+h3 {font-size: 18px;}
+h4 {font-size: 17px;}
+h5 {font-size: 16px;}
+h6 {font-size: 16px;}
+
+
+/* subheader */
+body div#main table.subheader {float: left;clear: both;margin-left: -25px;display: block;position: relative;border:0px solid red;}
+body div#main table.subheader tr td {vertical-align: top; font-size: 14px; border:0px solid red;}
+body div#main table.subheader tr td h1 {margin:2px 5px 0 0;}
+body div#main table.subheader tr td p {margin: 10px 10px 0 0; line-height: 21px;}
+body div#main table.subheader tr td p a {color: #CC057C;font-weight: bold; border-bottom: 1px dashed #CC057C;text-decoration: none;}
+body div#main table.subheader tr td p img {padding: 2px; margin: 0 10px 10px 0;float: left;max-width: 340px;width: auto; border: 1px solid #D4D4D4;}
+
+
+/* body */
+body div#main div.body {margin:0;padding:0;border:0px solid red;}
+
+
+/* form */
+form#v2012 {width:806px;font-family:'OpenSansRegular';}
+form#v2012 fieldset {background-color: transparent; border-style: solid; border-color:#D4D4D4;border-width:3px 0px 0px; margin-top:10px;padding:10px;-webkit-border-radius:8px;-moz-border-radius:8px;border-radius:8px;behavior: url(assets/_ie-css3.htc);}
+form#v2012 fieldset legend {word-spacing:7px;letter-spacing:3px; font-size:16px; font-family:Arial; font-weight:bold; margin-left:20px; padding:0 10px; color:#F5832B;line-height:1.1em;}
+form#v2012 fieldset table {border:1px solid silver;background-color:white;}
+form#v2012 fieldset table caption {padding:2px;background-color:#D4D4D4; color:#005880;font-weight:bold;font-size:12px;border:0px solid silver;border-width:1px 1px 0;}
+form#v2012 fieldset table tr {vertical-align: top;}
+form#v2012 fieldset table tr td {vertical-align:text-bottom; text-align:left;font-size:12px;white-space:nowrap;}
+form#v2012 fieldset table tr td em {margin-left:5px; color:gray; word-spacing: 4px;}
+form#v2012 fieldset table tr td span {white-space:nowrap;margin:0 2px;font-size: 12px;}
+form#v2012 fieldset table tr td input {border:1px solid silver;margin:1px;padding:0;font-size: small;}
+form#v2012 fieldset table tr td input[type=radio] {border:0 none;margin: 0;padding: 0;height: 10px;width: 17px;line-height: normal;}
+form#v2012 fieldset table tr td select {border:1px solid silver; margin:1px;padding:0;}
+form#v2012 fieldset table tr td textarea {border:1px solid silver;margin:1px;}
+form#v2012 fieldset table.red tr td span {color:red}
+form#v2012 p {width:100%!important;min-height:30px;height: auto!important;overflow: hidden; text-align:right;border:0px solid red;}
+form#v2012 p a {color: #CC057C;font-weight: bold; border-bottom: 1px dashed #CC057C;text-decoration: none;}
+form#v2012 p span {display: block; float: left; clear: both;}
+form#v2012 p input {font-weight:bold; font-size:16px; padding:5px 25px; background-color:#005880; color:white; border:0 none;-webkit-border-radius:5px;-moz-border-radius:5px; border-radius:5px}
+form#v2012 p input:hover {background-color:white; color:#005880;border:1px solid #005880;}
+
+/* foot */
+body div#main div.foot {height:177px; position:relative; float:left; clear:both; width:100%; margin-top:30px; background: url(images/footer.png) no-repeat center bottom transparent;}
+
+body div#main div.foot ul.short_menu {float:left; clear:both; overflow:auto; margin-left:42px;}
+body div#main div.foot ul.short_menu li {display:block; float:left; line-height:17px; margin-right:16px;}
+body div#main div.foot ul.short_menu li:hover {background-color: #D4D4D4;}
+body div#main div.foot ul.short_menu li a {display: block;width: 89px;text-decoration:none; text-align:center; font-size:12px; font-weight: bold;}
+body div#main div.foot ul.short_menu li a.a {color: #17968D;}
+body div#main div.foot ul.short_menu li a.b {color: #0A91C9;}
+body div#main div.foot ul.short_menu li a.c {color: #00529B;}
+body div#main div.foot ul.short_menu li a.d {color: #CC057C;}
+body div#main div.foot ul.short_menu li a.e {color: #F5832B;}
+body div#main div.foot ul.short_menu li a.f {color: #FFD73A;}
+
+body div#main div.foot p {float: right; clear:right; margin: 68px 40px 0 0; width: 250px;color: white;font-size: 15px;text-align: center;}
+body div#main div.foot p span {display: block; float: none;clear: both;font-size: 16.5px;}
+
+body div#main div.foot div {overflow: visible;float: left;clear: both; background-color: transparent; color: white;}
+body div#main div.foot div a {color:white; text-decoration: none;border-bottom: 1px dotted white;}
+body div#main div.foot div ul {float:left; clear:both; overflow:visible; width: 695px;margin-top:60px;}
+body div#main div.foot div ul li {display:block; float:left; margin-left:30px;width: 190px;line-height: 20px;}
+body div#main div.foot div ul li a {text-decoration:none;font-size:12px; font-weight: bold;color: white;border: none;}
+
+/* page temoignages */
+div.temoignages p {float: none;clear: left;margin-top:10px;}
+div.temoignages p a {text-decoration: none;font-weight: bold;color: #F5832B;}
+div.temoignages p.info {margin:0; padding:0; float:none;clear: left; font-size:medium; font-size: 14px;}
+div.temoignages p.info strong {}
+div.temoignages h4.client {float: left; clear: left; margin-top: 10px;color: #005880;font-weight: bold;}
+div.temoignages h4.client a {text-decoration: none;font-style: italic;color: #F5832B;}
+
+/* temoignage */
+form#temoignage {padding:3px; width: 620px;position: relative;margin-top: 10px;}
+form#temoignage fieldset {border:1px solid #F5832B;border-width:5px 0 0; margin-top:10px;padding:10px;-webkit-border-radius:8px;-moz-border-radius:8px;border-radius:8px;behavior: url(assets/ie-css3.htc);background-color: white;}
+form#temoignage fieldset legend {word-spacing:7px;letter-spacing:3px; font-size:16px; font-family:Arial; font-weight:bold; margin-left:20px; padding:0 10px; color:#005880;line-height:1.1em;}
+form#temoignage table {width:100%;}
+form#temoignage table tr {}
+form#temoignage table tr td {text-align: left;vertical-align: middle;}
+form#temoignage table tr td input {padding: 0;margin-bottom: 1px;}
+form#temoignage table tr td input.euros {width: 45px;}
+form#temoignage table tr td textarea {border:1px solid silver;margin:1px;width:100%;}
+form#temoignage table tr td p {float:right; clear:right;}
+form#temoignage table tr td p input {width:auto;font-weight:bold;font-size: small; background-color:transparent; color:#005880;border: 1px solid #005880;margin-right: 0;}
+form#temoignage table tr td p input:hover {color:#F5832B;}
+
+div.temoignage {width: 620px;height: auto; position: relative;float: left; clear: left; margin-top:20px;padding:0;border:0px solid red;}
+div.temoignage strong {color: #005880;font-size: 16px;margin-right: 5px;}
+div.temoignage em {color: #005880;font-size: 16px;font-style: normal;}
+div.temoignage span {float: right;font-size: 16px;color: #005880;}
+div.temoignage p {float: none;clear: both;margin: 0; padding:5px;font-size: 14px; color: #005880;font-style: italic;border: 1px solid #005880; -webkit-border-radius:8px;-moz-border-radius:8px;border-radius:8px;behavior: url(assets/ie-css3.htc);background-color: white;}
+div.temoignage p span {float:none; display:none; font-size: 14px;text-align: left;}
+div.temoignage p em {color: #005880;font-weight: bold;}
+div.temoignage p br {clear: both;}
+div.temoignage p a {float: right; clear: both;font-style: normal;font-size: 20px; font-weight: bold;display: block;min-width: 20px; width: auto; color: white; background-color: #F5832B; text-decoration: none; text-align: center; margin-top: -16px;margin-right: -2px;}
+
+div.actualites {}
+div.actualites h2 {background-color: #005880;color: white;padding: 5px;font-size: 18px;}
+div.actualites h3 {color: #F5832B; font-size: 17px;font-weight: bold;margin-top: 10px;}
+div.actualites p {clear: both;margin-top: 5px; border: 1px dashed #E1E1E1;padding: 0 5px;}
+
+/* form#contact */
+form#form_contact {float: left;clear: both;width: 100%; margin-top:10px;}
+form#form_contact img {float:right; width: 170px;margin-right: 40px;}
+form#form_contact table {width:600px; margin-left:100px;}
+form#form_contact table tr td {padding-top:7px;}
+form#form_contact table tr td {text-align:left; vertical-align:top;}
+form#form_contact table tr td span {width:200px; font-size:12px; font-weight:bold; color:#3C6F75;}
+form#form_contact table tr td input[type="text"] {width:200px;}
+form#form_contact table tr td p input {font-weight:bold; font-size:16px; padding:5px 25px; background-color:#005880; color:white; border:0 none;-webkit-border-radius:5px;-moz-border-radius:5px; border-radius:5px}
+form#form_contact table tr td p input:hover {background-color:white; color:#005880; border:1px solid #005880;}
+form#form_contact table tr td textarea {width:98%;}
+
+
+/* form assurance pret */
+form#assurance_pret {width:806px;font-family:'OpenSansRegular';}
+form#assurance_pret fieldset {border:1px solid #D4D4D4;border-width:5px 1px 1px; margin-top:10px;padding:10px;-webkit-border-radius:8px;-moz-border-radius:8px;border-radius:8px;behavior: url(assets/ie-css3.htc);background-color: white;}
+form#assurance_pret fieldset legend {word-spacing:7px;letter-spacing:3px; font-size:18px; font-family:Arial; font-weight:bold; margin-left:20px; padding:0 10px; color:#F5832B;line-height:1.1em;}
+form#assurance_pret fieldset table {border:1px solid #D4D4D4;background-color:white;}
+form#assurance_pret fieldset table caption {padding:2px;background-color:#D4D4D4; color:#005880;font-weight:bold;font-size:14px;border:0px solid silver;border-width:1px 1px 0;}
+form#assurance_pret fieldset table thead {background-color:#D4D4D4; border:0px solid silver;border-width:1px;}
+form#assurance_pret fieldset table thead tr {}
+form#assurance_pret fieldset table thead tr th {padding:2px;color:#005880;font-weight:bold;font-size:14px;text-align: left;}
+form#assurance_pret fieldset table tbody tr td {text-align:left}
+form#assurance_pret fieldset table tbody tr td.add_row strong {cursor:pointer}
+form#assurance_pret fieldset table tr {vertical-align: middle;}
+form#assurance_pret fieldset table tr td {text-align:left;font-size:12px;white-space:nowrap;}
+form#assurance_pret fieldset table tr td em {margin-left:5px; color:#D4D4D4; word-spacing: 4px;}
+form#assurance_pret fieldset table tr td span {white-space:nowrap;margin:0 2px;font-size: 12px;}
+form#assurance_pret fieldset table tr td input {height:16px;border:1px solid silver;margin:1px;padding:0;}
+form#assurance_pret fieldset table tr td input[type=radio] {border:0 none;margin: 0;padding: 0;height: 10px;width: 17px;}
+form#assurance_pret fieldset table tr td select {border:1px solid silver; margin:1px 1px 0;padding:0;height:19px;}
+form#assurance_pret fieldset table tr td textarea {border:1px solid silver;margin:1px;}
+form#assurance_pret fieldset table.red tr td span {color:red}
+form#assurance_pret p {float: none; clear:both;width:100%;height:30px; text-align:right;margin-top: 20px; border:0px solid red;}
+form#assurance_pret p span {float: left; clear: both;}
+form#assurance_pret p input {font-weight:bold; font-size:18px; padding:5px 25px; background-color:#005880; color:white; border:0 none;-webkit-border-radius:5px;-moz-border-radius:5px; border-radius:5px;/*behavior: url(assets/ie-css3.htc);*/}
+form#assurance_pret p input:hover {background-color:white; color:#005880;border:1px solid #005880;/*behavior: url(assets/ie-css3.htc);*/}
+
+/* div.page */
+body div#main div.body div.page {width: 100%!important;margin-top: 8px;}
+body div#main div.body div.page h1 {/*width: 684px;*/}
+body div#main div.body div.page p {float: none;clear: left; padding:10px 0 0;font-size: 14px; width:100%!important;word-wrap: break-word;border:0px solid #D4D4D4;}
+body div#main div.body div.page p a {color: #CC057C;font-weight: bold; border-bottom: 1px dashed #CC057C;text-decoration: none;}
+body div#main div.body div.page p img {float: left;margin-right:10px;padding:2px;border:1px solid #C9C9C9;width: auto;max-width: 340px;}
+body div#main div.body div.page p strong {color: #F5832B;}
+body table tr td p strong {color: #F5832B;}
+
+/* miniforms */
+div.miniform {position: relative;top: 0;left: 0; background: url(images/mini_forms.png) no-repeat right top transparent; width: 340px;height:305px; margin:0;padding:0;}
+div.miniform h5 {float: left;clear: left; color: white;font-size: 17px; font-weight: bold;margin: 14px 0 0 40px;padding:0;width: auto!important;}
+div.miniform h6 {float: right; color: #D4D4D4;font-size: 17px; font-weight: bold;margin: 14px 70px 0 0;padding:0;width: auto!important;cursor: pointer;}
+div.miniform form {float: left;clear: both; font-family:'OpenSansRegular';color:white;margin-top:10px;padding:0;background-color: transparent;}
+div.miniform form label {float: left;clear: both; margin:5px 12px 2px;font-size: 15px;font-weight: bold;white-space: nowrap; border:0px solid red;}
+div.miniform form input {float: left;clear: both; margin-left: 10px; padding:1px; height:18px!important;width: 280px; border:none;border-collapse: collapse;}
+div.miniform form div.submit {width:163px!important;height:32px!important;position: absolute;top:248px;left:174px;background-color: transparent;border:0px solid red;}
+div.miniform form div.submit input {width:100%!important;height:100%!important;border:0 none;background-color: transparent; font-weight:bold; font-family:Arial; font-size:1.7em;text-align: left;padding-left: 20px; color: white;cursor: pointer;}
+div.miniform form div.submit input:hover {color:#005880;}
+div.miniform form a {display: block;color:white; float:left; clear: both;margin: 20px 10px 0; width:auto!important; text-decoration: none;border-bottom: 1px dashed #D4D4D4;}
+
+div.miniform div#account {}
+div.miniform div#account p {overflow: hidden; width: 85%;padding-left: 10px; text-align:left;color: white;font-family:'OpenSansRegular';font-size: 15px;}
+div.miniform div#account p strong {color: #F5832B;}
+
+div.miniform div#account ul {margin:30px 2px 0; float:left; width:311px; height: 220px;background-color: #007AB3; border:0px dashed silver;}
+div.miniform div#account ul li {line-height:22px; text-align:left;}
+div.miniform div#account ul li a {border-bottom:1px dashed silver;text-decoration:none; font-family:Arial; font-size:13px; font-weight:bold; color:white; display: block; margin-left:20px;margin-right:20px; }
+
+/* defiscform */ 
+div.defiscform {position: relative;top: 0;left: 0; background: url(images/defisc_form.png) no-repeat right top transparent; width: 340px;height:515px; margin:0;padding:0;}
+div.defiscform h5 {float: left;clear: left; color: white;font-size: 17px; font-weight: bold;margin: 14px 0 0 40px;padding:0;width: auto!important;}
+div.defiscform h6 {float: right; color: #D4D4D4;font-size: 17px; font-weight: bold;margin: 14px 70px 0 0;padding:0;width: auto!important;cursor: pointer;}
+div.defiscform form {float: left;clear: both; font-family:'OpenSansRegular';color:white;margin-top:10px;padding:0;background-color: transparent;}
+div.defiscform form label {float: left;clear: both; margin:5px 12px 2px;font-size: 14px;font-weight: bold;white-space: nowrap; border:0px solid red;}
+div.defiscform form input {float: left;clear: both; margin-left: 10px; padding:1px; height:16px!important;width: 280px; border:none;border-collapse: collapse;}
+div.defiscform form select {float: left;clear: both; margin-left: 10px; padding:1px; height:22px!important;width:; border:none;border-collapse: collapse;}
+div.defiscform form div.submit {width:163px!important;height:32px!important;position: absolute;top:440px;left:174px;background-color: transparent;border:0px solid red;}
+div.defiscform form div.submit input {width:100%!important;height:100%!important;border:0 none;background-color: transparent; font-weight:bold; font-family:Arial; font-size:1.7em;text-align: left;padding-left: 20px; color: white;cursor: pointer;}
+div.defiscform form div.submit input:hover {color:#005880;}
+div.defiscform form a {display: block;color:white; float:left; clear: both;margin: 20px 10px 0; width:auto!important; text-decoration: none;border-bottom: 1px dashed #D4D4D4;}
+
+/* sitemap */
+ul.sitemap {margin: 10px 0 0 30px;width: 700px;}
+ul.sitemap li {display: list-item; padding-top: 10px;float: left; vertical-align: top;}
+ul.sitemap li span {display: block;float: left;clear: right; width:10px; height:10px;line-height: normal; font-size: 1px; margin: 5px 10px 0 0; background-color: #F5832B;color: #F5832B;text-decoration: none;}
+ul.sitemap li a {text-decoration: none;color: #F5832B;font-weight: bold; border-bottom: 1px dashed #D4D4D4;}
+ul.sitemap li a:hover {color: #005880;}
+ul.sitemap li em {float: left; clear: both; color: #005880;margin-top: 5px;}
+
+/* map */
+div.map_div {float:right; clear:left; width:395px; margin-top:-30px; margin-right:-10px;z-index:2;}
+
+/* partenaires */
+.partenaires {position:relative;overflow: hidden;height: 56px!important;width: 316px!important;margin-top: 9px;}
+
+.simply-scroll-container{position:relative}
+.simply-scroll-clip{position:relative;overflow:hidden}
+.simply-scroll-list{overflow:hidden;margin:0;padding:0;list-style:none}
+.simply-scroll-list li{list-style:none}
+.simply-scroll-list li img{border:none;display:block; margin-left: 4px;height: 54px!important;}
+.simply-scroll{overflow: hidden;margin: 0;}
+.simply-scroll .simply-scroll-clip{padding: 0;}
+.simply-scroll .simply-scroll-list{padding: 0;}
+.simply-scroll .simply-scroll-list li{float:left;clear: right;min-width: 50px; width:auto!important;}
+.simply-scroll .simply-scroll-list li img{padding: 0 1px;}
+
+
+
+
+
+
+
+
+/* flash cliquable */
+div#flash {margin-top: 7px;width:1019px;height:84px;}
+div#flash object {position: relative;z-index: 2;width: 100%!important;height: 100%!important;float: left; margin: 1px;}
+div#flash div {position: relative;z-index: 3;width: 100%!important;height: 100%!important; cursor: pointer;border:0px solid red;}
+
+/* calculatrice */
+#definitions dt { color: #F5832B;line-height: 30px;}
+#definitions dd {color: #005880;}
+
+.calculatrice_haut {
+		padding:6px 10px 0px 10px;
+		/*background-repeat:no-repeat;
+		background-image:url('http://www.geditech.com/images/taux_haut_bleu.jpg');*/
+        /*background-color: #005880;*/
+        background-color: white;
+		width:235px;
+		height:20px;
+		font-weight:bold;
+		/*color:white;*/
+	}
+.calculatrice_milieu {
+		padding:5px 10px 0px 10px;
+        /*background-image:url('http://www.geditech.com/images/calculette_mil.jpg');
+	background-image:url('http://www.geditech.com/images/taux_mil.jpg');*/
+        /*background-color: #D4D4D4;*/
+		background-color: white;
+        /*background-repeat:repeat-y;*/
+		width:235px;
+		font-weight:;
+		font-style:normal;
+	    font-size:15px;
+
+	}
+
+/***************/
+
+/* hr */
+hr {
+    clear: both;
+    border:0 none;
+    height:1px;
+    background:#333;
+    background: -webkit-gradient(linear, left top, right top, color-stop(0%,hsla(0,0%,0%,0)), color-stop(50%,hsla(0,0%,0%,.75)), color-stop(100%,hsla(0,0%,0%,0)));
+    background: -webkit-linear-gradient(left, hsla(0,0%,0%,0) 0%, hsla(0,0%,0%,.75) 50%, hsla(0,0%,0%,0) 100%);
+    background:    -moz-linear-gradient(left, hsla(0,0%,0%,0) 0%, hsla(0,0%,0%,.75) 50%, hsla(0,0%,0%,0) 100%);
+    background:     -ms-linear-gradient(left, hsla(0,0%,0%,0) 0%, hsla(0,0%,0%,.75) 50%, hsla(0,0%,0%,0) 100%);
+    background:      -o-linear-gradient(left, hsla(0,0%,0%,0) 0%, hsla(0,0%,0%,.75) 50%, hsla(0,0%,0%,0) 100%);
+    background:         linear-gradient(left, hsla(0,0%,0%,0) 0%, hsla(0,0%,0%,.75) 50%, hsla(0,0%,0%,0) 100%);
+}
+
+abbr {border-bottom:1px dotted black;cursor:help;font-style: italic;margin: 0 2px;}
+
+
+/* end */

@@ -1,0 +1,5 @@
+/*! jQuery UI - v1.10.4 - 2016-04-12
+* http://jqueryui.com
+* Copyright jQuery Foundation and other contributors; Licensed MIT */
+
+blue .ui-tabs{position:relative;padding:.2em}blue .ui-tabs .ui-tabs-nav{margin:0;padding:.2em .2em 0}blue .ui-tabs .ui-tabs-nav li{list-style:none;float:left;position:relative;top:0;margin:1px .2em 0 0;border-bottom-width:0;padding:0;white-space:nowrap}blue .ui-tabs .ui-tabs-nav .ui-tabs-anchor{float:left;padding:.5em 1em;text-decoration:none}blue .ui-tabs .ui-tabs-nav li.ui-tabs-active{margin-bottom:-1px;padding-bottom:1px}blue .ui-tabs .ui-tabs-nav li.ui-tabs-active .ui-tabs-anchor,blue .ui-tabs .ui-tabs-nav li.ui-state-disabled .ui-tabs-anchor,blue .ui-tabs .ui-tabs-nav li.ui-tabs-loading .ui-tabs-anchor{cursor:text}blue .ui-tabs-collapsible .ui-tabs-nav li.ui-tabs-active .ui-tabs-anchor{cursor:pointer}blue .ui-tabs .ui-tabs-panel{display:block;border-width:0;padding:1em 1.4em;background:none}

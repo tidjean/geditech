@@ -1,0 +1,64 @@
+body{
+	margin:0 0 0 0;
+	padding:0 0 0 0;
+	background: white;
+	font-size: 10pt;
+	font-family:"Times New Roman", Georgia, Serif;
+}
+header{
+	display:none;
+}
+button{
+	display:none;
+}
+.container{
+	width:98%;
+	margin:0 0 0 0;
+	padding:0 0 0 0;
+	font-size: 10pt;
+}
+fieldset{
+	width:31%;
+	float:left;
+	margin-left:0.5%;
+	padding:0 0 1% 0;
+	font-size: 10pt;
+	border:1% solid black;
+}
+.form-group{
+	width:98%;
+	margin:0 0 0 0%;
+	padding-left:2%;
+	padding-top:0%;
+	padding-bottom:0%;
+	font-size: 10pt;
+}
+input{
+	width:97%;
+	padding:0 0 0 0;
+	font-size: 10pt;
+}
+#fieldset_dettes{
+	margin-top:7%;
+	margin-left:-96.5%;
+}
+#fieldset_autres{
+	clear:both;
+	margin-top:0%;
+	width:100%;
+}
+#fieldset_autres .form-group{
+	float:left;
+	width:30%;
+	padding-top:0%;
+	padding-left:2%;
+	padding-bottom:0%;
+}
+#fieldset_notes{
+	clear:both;
+	margin-top:0%;
+	width:100%;
+}
+.bouton{
+	display:none;
+}
